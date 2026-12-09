@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+dist/
+coverage/
+
+# 环境变量（本地配置不入库）
+.env
+.env.local
+.env.*.local
+
+# 运行时上传文件（二维码等）
+server/storage/
+
+# 系统与编辑器文件
+.DS_Store
+*.log
+.idea/
+.vscode/
