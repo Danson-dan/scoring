@@ -1,0 +1,223 @@
+/**
+ * @Author: Danson zheng
+ * @Date: 2026-12-09
+ * @Description: 全局样式，统一后台配色、卡片、筛选栏与 Element Plus 主题变量
+ */
+
+:root {
+  --brand: #16a34a;
+  --brand-dark: #15803d;
+  --brand-soft: #e8f5ee;
+  --text-main: #15241c;
+  --text-secondary: #6b7f74;
+  --text-muted: #8a9a91;
+  --bg-page: #f4f7f5;
+  --border-soft: #edf2ee;
+
+  /* Element Plus 主题色覆盖 */
+  --el-color-primary: #16a34a;
+  --el-color-primary-light-3: #5bb97a;
+  --el-color-primary-light-5: #8fd0a5;
+  --el-color-primary-light-7: #c2e5cf;
+  --el-color-primary-light-8: #d9f0e1;
+  --el-color-primary-light-9: #edf8f1;
+  --el-color-primary-dark-2: #15803d;
+  --el-border-radius-base: 8px;
+  --el-font-size-base: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 通用面板 */
+.panel {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 24px rgba(21, 36, 28, 0.05);
+}
+
+.panel + .panel {
+  margin-top: 18px;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 16px;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.filter-bar .el-input,
+.filter-bar .el-select {
+  width: 220px;
+}
+
+/* 表格内用户信息 */
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-fallback {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-weight: 600;
+}
+
+/* 分页 */
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+/* 页面标题 */
+.page-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.page-heading-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.page-heading-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 概要统计卡片 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stat-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 6px 24px rgba(21, 36, 28, 0.05);
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  right: -24px;
+  top: -24px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  opacity: 0.7;
+}
+
+.stat-label {
+  position: relative;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  position: relative;
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.stat-extra {
+  position: relative;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--brand-dark);
+}
+
+/* 配置卡片 */
+.config-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.config-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.config-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.config-key {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: #f4f7f5;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.config-remark {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.config-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.config-time {
+  font-size: 12px;
+  color: #aab8b0;
+}
+
+/* 文字颜色 */
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-brand {
+  color: var(--brand-dark);
+  font-weight: 600;
+}
