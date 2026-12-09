@@ -2,47 +2,68 @@
 <view class="page profile-page">
   <!-- 个人资料 -->
   <view class="card profile-card">
-    <view class="profile-avatar-wrap">
-      <image wx:if="{{userAvatarUrl}}" class="profile-avatar" src="{{userAvatarUrl}}" mode="aspectFill" />
-      <view wx:else class="profile-avatar profile-avatar-fallback">{{userInitial}}</view>
-    </view>
-
-    <view class="profile-field">
-      <view class="field-label-row">
-        <image class="label-icon" src="/assets/icons/edit-green.png" mode="aspectFit" />
-        <text class="field-label">昵称（可修改）</text>
+    <view class="profile-summary">
+      <view class="profile-avatar-wrap">
+        <image wx:if="{{userAvatarUrl}}" class="profile-avatar" src="{{userAvatarUrl}}" mode="aspectFill" />
+        <view wx:else class="profile-avatar profile-avatar-fallback">{{userInitial}}</view>
       </view>
-      <input
-        class="field-input"
-        value="{{nickname}}"
-        maxlength="64"
-        bindinput="onNicknameInput"
-        placeholder="请输入昵称"
-        placeholder-class="field-placeholder"
-      />
+
+      <view class="summary-main">
+        <view class="profile-name">{{nickname || '微信用户'}}</view>
+        <view class="profile-meta" wx:if="{{joinedText}}">加入时间：{{joinedText}}</view>
+      </view>
+
+      <view
+        wx:if="{{!editing}}"
+        class="edit-entry"
+        bindtap="startEdit"
+        hover-class="edit-entry-hover"
+      >
+        <image class="edit-entry-icon" src="/assets/icons/edit-green.png" mode="aspectFit" />
+        <text>编辑</text>
+      </view>
     </view>
 
-    <view class="avatar-picker">
-      <view class="field-label">选择头像</view>
-      <view class="avatar-options">
-        <image
-          wx:for="{{avatarOptions}}"
-          wx:key="path"
-          class="avatar-option {{selectedAvatar === item.path ? 'avatar-option-active' : ''}}"
-          src="{{item.url}}"
-          mode="aspectFill"
-          data-path="{{item.path}}"
-          bindtap="selectAvatar"
+    <!-- 编辑态 -->
+    <view wx:if="{{editing}}" class="edit-panel">
+      <view class="profile-field">
+        <view class="field-label-row">
+          <image class="label-icon" src="/assets/icons/edit-green.png" mode="aspectFit" />
+          <text class="field-label">昵称</text>
+        </view>
+        <input
+          class="field-input"
+          value="{{nickname}}"
+          maxlength="64"
+          bindinput="onNicknameInput"
+          placeholder="请输入昵称"
+          placeholder-class="field-placeholder"
         />
       </view>
+
+      <view class="avatar-picker">
+        <view class="field-label">选择头像</view>
+        <view class="avatar-options">
+          <image
+            wx:for="{{avatarOptions}}"
+            wx:key="path"
+            class="avatar-option {{selectedAvatar === item.path ? 'avatar-option-active' : ''}}"
+            src="{{item.url}}"
+            mode="aspectFill"
+            data-path="{{item.path}}"
+            bindtap="selectAvatar"
+          />
+        </view>
+      </view>
+
+      <view class="edit-actions">
+        <button class="btn-ghost edit-cancel-btn" bindtap="cancelEdit">取消</button>
+        <button class="btn-primary btn-with-icon edit-save-btn" loading="{{saving}}" bindtap="saveProfile">
+          <image class="btn-icon" src="/assets/icons/check-white.png" mode="aspectFit" />
+          保存
+        </button>
+      </view>
     </view>
-
-    <view class="profile-meta" wx:if="{{joinedText}}">加入时间：{{joinedText}}</view>
-
-    <button class="btn-primary btn-with-icon save-btn" loading="{{saving}}" bindtap="saveProfile">
-      <image class="btn-icon" src="/assets/icons/check-white.png" mode="aspectFit" />
-      保存资料
-    </button>
   </view>
 
   <!-- 个人统计 -->

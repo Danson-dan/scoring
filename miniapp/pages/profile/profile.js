@@ -29,6 +29,8 @@ Page({
       totalScore: 0,
     },
     joinedText: '',
+    /** 是否处于资料编辑态 */
+    editing: false,
     saving: false,
   },
 
@@ -53,18 +55,44 @@ Page({
         app.globalData.user = user;
       }
 
-      this.setData({
+      const baseData = {
         user,
         userInitial: initialOf(user && user.nickname),
-        userAvatarUrl: resolveAssetUrl(user && user.avatar),
-        selectedAvatar: BUILTIN_AVATARS.includes(user && user.avatar) ? user.avatar : '',
-        nickname: (user && user.nickname) || '',
         stats: stats || this.data.stats,
         joinedText: formatTime(user && user.createdAt, true),
-      });
+      };
+      // 编辑过程中重新拉取资料时不覆盖未保存的输入与头像预览
+      if (!this.data.editing) {
+        baseData.userAvatarUrl = resolveAssetUrl(user && user.avatar);
+        baseData.nickname = (user && user.nickname) || '';
+        baseData.selectedAvatar = BUILTIN_AVATARS.includes(user && user.avatar) ? user.avatar : '';
+      }
+      this.setData(baseData);
     } catch (error) {
       console.warn('[我的] 数据加载失败：', error && error.message);
     }
+  },
+
+  /** 展开编辑态，并重置为当前资料 */
+  startEdit() {
+    const user = this.data.user;
+    this.setData({
+      editing: true,
+      nickname: (user && user.nickname) || '',
+      selectedAvatar: BUILTIN_AVATARS.includes(user && user.avatar) ? user.avatar : '',
+      userAvatarUrl: resolveAssetUrl(user && user.avatar),
+    });
+  },
+
+  /** 取消编辑，恢复当前资料 */
+  cancelEdit() {
+    const user = this.data.user;
+    this.setData({
+      editing: false,
+      nickname: (user && user.nickname) || '',
+      selectedAvatar: BUILTIN_AVATARS.includes(user && user.avatar) ? user.avatar : '',
+      userAvatarUrl: resolveAssetUrl(user && user.avatar),
+    });
   },
 
   /** 昵称输入 */
@@ -119,6 +147,7 @@ Page({
         userAvatarUrl: resolveAssetUrl(user.avatar),
         selectedAvatar: BUILTIN_AVATARS.includes(user.avatar) ? user.avatar : '',
         nickname: user.nickname,
+        editing: false,
       });
       wx.showToast({ title: '已保存', icon: 'success' });
     } catch (error) {

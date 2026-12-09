@@ -6,6 +6,8 @@
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
+import { CONFIG_KEYS } from '../../common/constants/config-keys';
+import { AppConfigService } from '../app-config/app-config.service';
 
 /** code2Session 返回结构 */
 interface Code2SessionResult {
@@ -32,16 +34,33 @@ export class WechatService {
   private accessToken = '';
   /** access_token 过期时间戳（毫秒） */
   private accessTokenExpireAt = 0;
+  /** 缓存 access_token 对应的 AppID */
+  private accessTokenAppid = '';
+  /** 缓存 access_token 对应的 AppSecret */
+  private accessTokenSecret = '';
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly appConfigService: AppConfigService,
+  ) {}
+
+  /** 读取微信凭据：优先后台数据库配置，环境变量作为兜底 */
+  private async resolveCredentials(): Promise<{ appid: string; secret: string }> {
+    const [dbAppid, dbSecret] = await Promise.all([
+      this.appConfigService.getValue(CONFIG_KEYS.WX_APPID),
+      this.appConfigService.getValue(CONFIG_KEYS.WX_APP_SECRET),
+    ]);
+    const appid = dbAppid || this.configService.get<string>('wechat.appid') || '';
+    const secret = dbSecret || this.configService.get<string>('wechat.secret') || '';
+    if (!appid || !secret) {
+      throw new BadRequestException('服务端未配置微信 AppID/AppSecret，请在管理后台「应用配置」中填写');
+    }
+    return { appid, secret };
+  }
 
   /** 小程序登录：使用 code 换取 openid */
   async code2Session(code: string): Promise<{ openid: string; sessionKey: string }> {
-    const appid = this.configService.get<string>('wechat.appid');
-    const secret = this.configService.get<string>('wechat.secret');
-    if (!appid || !secret) {
-      throw new BadRequestException('服务端未配置微信 AppID/AppSecret，请先在 .env 中配置');
-    }
+    const { appid, secret } = await this.resolveCredentials();
 
     this.logger.log(`[微信登录] 调用 code2Session，code=${code.slice(0, 6)}***`);
     const response = await axios.get<Code2SessionResult>('https://api.weixin.qq.com/sns/jscode2session', {
@@ -64,16 +83,16 @@ export class WechatService {
     return { openid: data.openid, sessionKey: data.session_key ?? '' };
   }
 
-  /** 获取接口调用凭证 access_token（带内存缓存） */
+  /** 获取接口调用凭证 access_token（带内存缓存，凭据变更自动刷新） */
   async getAccessToken(): Promise<string> {
-    if (this.accessToken && Date.now() < this.accessTokenExpireAt) {
+    const { appid, secret } = await this.resolveCredentials();
+    const cacheMatched =
+      this.accessToken &&
+      this.accessTokenAppid === appid &&
+      this.accessTokenSecret === secret &&
+      Date.now() < this.accessTokenExpireAt;
+    if (cacheMatched) {
       return this.accessToken;
-    }
-
-    const appid = this.configService.get<string>('wechat.appid');
-    const secret = this.configService.get<string>('wechat.secret');
-    if (!appid || !secret) {
-      throw new BadRequestException('服务端未配置微信 AppID/AppSecret，请先在 .env 中配置');
     }
 
     this.logger.log('[微信接口] 请求 access_token');
@@ -93,6 +112,8 @@ export class WechatService {
     }
 
     this.accessToken = data.access_token;
+    this.accessTokenAppid = appid;
+    this.accessTokenSecret = secret;
     // 提前 5 分钟过期，避免边界失效
     this.accessTokenExpireAt = Date.now() + Math.max((data.expires_in ?? 7200) - 300, 60) * 1000;
     this.logger.log('[微信接口] access_token 获取成功');

@@ -16,8 +16,8 @@
 }
 
 .profile-avatar {
-  width: 144rpx;
-  height: 144rpx;
+  width: 112rpx;
+  height: 112rpx;
   border-radius: 50%;
   background: #e8f5ee;
 }
@@ -26,14 +26,79 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 56rpx;
+  font-size: 44rpx;
   font-weight: 600;
   color: #15803d;
 }
 
+.profile-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.summary-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.profile-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #15241c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edit-entry {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: #e8f5ee;
+  font-size: 24rpx;
+  color: #15803d;
+}
+
+.edit-entry-hover {
+  opacity: 0.7;
+}
+
+.edit-entry-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 6rpx;
+}
+
+.edit-panel {
+  width: 100%;
+  margin-top: 28rpx;
+  padding-top: 28rpx;
+  border-top: 1rpx solid #f1f5f2;
+  animation: edit-panel-in 0.18s ease-out;
+}
+
+@keyframes edit-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .profile-field {
   width: 100%;
-  margin-top: 32rpx;
 }
 
 .field-label {
@@ -93,15 +158,25 @@
 }
 
 .profile-meta {
-  width: 100%;
-  margin-top: 16rpx;
+  margin-top: 8rpx;
   font-size: 22rpx;
   color: #aab8b0;
 }
 
-.save-btn {
+.edit-actions {
+  display: flex;
   width: 100%;
-  margin-top: 28rpx;
+  margin-top: 32rpx;
+}
+
+.edit-cancel-btn {
+  flex: 0 0 180rpx;
+  margin: 0 20rpx 0 0;
+}
+
+.edit-save-btn {
+  flex: 1;
+  margin: 0;
 }
 
 /* 统计 */

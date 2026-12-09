@@ -88,7 +88,7 @@ npm run start:dev
    - 模拟器：`http://127.0.0.1:7320`
    - 真机：电脑局域网 IP（如 `http://192.168.1.10:7320`）
    - 上线：已备案的 HTTPS 域名
-4. 服务端 `.env` 必须配置 `WX_APPID` / `WX_SECRET`，否则微信登录与房间二维码不可用。
+4. 服务端需在管理后台「应用配置」填写 `WX_APPID` / `WX_SECRET`（也可在 `.env` 中配置作为兜底），否则微信登录与房间二维码不可用。
 
 ### 5. 运行管理后台
 
@@ -120,8 +120,8 @@ npm run build     # 产物在 admin/dist
 | `DB_DATABASE` | 数据库名 | `scoring` |
 | `JWT_SECRET` | JWT 签名密钥，正式环境务必修改为随机长字符串 | `please_change_me` |
 | `JWT_EXPIRES_IN` | Token 有效期 | `7d` |
-| `WX_APPID` | 小程序 AppID | 控制台获取 |
-| `WX_SECRET` | 小程序 AppSecret（密钥） | 控制台获取 |
+| `WX_APPID` | 小程序 AppID，优先读取管理后台配置，环境变量作为兜底 | 控制台获取 |
+| `WX_SECRET` | 小程序 AppSecret（密钥），优先读取管理后台配置，环境变量作为兜底 | 控制台获取 |
 | `WX_QR_PAGE` | 小程序码跳转页面 | `pages/join/join` |
 | `STORAGE_DIR` | 二维码等运行时文件目录 | `storage` |
 | `ADMIN_INIT_PASSWORD` | `npm run seed` 创建管理员时使用的初始密码，未设置则默认 `admin123` | 部署时随机生成 |

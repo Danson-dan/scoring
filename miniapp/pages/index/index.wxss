@@ -148,16 +148,20 @@
   box-sizing: border-box;
   background: #ffffff;
   border-radius: 28rpx;
-  box-shadow: 0 8rpx 28rpx rgba(21, 36, 28, 0.05);
+  box-shadow: 0 8rpx 24rpx rgba(21, 36, 28, 0.06), 0 2rpx 6rpx rgba(21, 36, 28, 0.03);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .action-primary {
-  background: #e8f5ee;
+  background: linear-gradient(145deg, #e4f6ec 0%, #f8fdf9 100%);
+  border: 2rpx solid rgba(22, 163, 74, 0.16);
+  box-shadow: 0 14rpx 32rpx rgba(22, 163, 74, 0.16), inset 0 2rpx 0 rgba(255, 255, 255, 0.9);
 }
 
 .action-hover {
-  transform: scale(0.98);
-  opacity: 0.9;
+  transform: translateY(2rpx) scale(0.98);
+  opacity: 0.92;
+  box-shadow: 0 6rpx 16rpx rgba(21, 36, 28, 0.08);
 }
 
 .action-icon {

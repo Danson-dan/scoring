@@ -10,6 +10,7 @@ import * as bcrypt from 'bcryptjs';
 import { DataSource } from 'typeorm';
 import { AdminUser } from '../entities/admin-user.entity';
 import { AppConfig } from '../entities/app-config.entity';
+import { CONFIG_KEYS } from '../common/constants/config-keys';
 
 dotenv.config();
 
@@ -39,10 +40,20 @@ const DEFAULT_CONFIGS = [
     remark: '使用说明',
   },
   {
-    configKey: 'disclaimer_text',
+    configKey: CONFIG_KEYS.DISCLAIMER_TEXT,
     configValue:
       '本工具仅用于朋友聚会娱乐计分，不涉及任何金钱操作。程序内所有“转分”“加减分”等表述仅为计分操作描述，不直接操作任何个人资产、钱包。禁止将本工具用于任何违法行为，一经发现立即举报，请自觉遵守中华人民共和国法律法规。',
     remark: '免责声明',
+  },
+  {
+    configKey: CONFIG_KEYS.WX_APPID,
+    configValue: process.env.WX_APPID || '',
+    remark: '小程序 AppID，可在管理后台修改',
+  },
+  {
+    configKey: CONFIG_KEYS.WX_APP_SECRET,
+    configValue: process.env.WX_SECRET || '',
+    remark: '小程序 AppSecret，可在管理后台修改',
   },
 ];
 

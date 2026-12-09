@@ -16,6 +16,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
 import { DataSource, IsNull, Repository } from 'typeorm';
 import { MEMBER_STATUS, ROOM_STATUS, ROUND_STATUS } from '../../common/constants/status.constants';
+import { CONFIG_KEYS } from '../../common/constants/config-keys';
 import { AdminLog } from '../../entities/admin-log.entity';
 import { AdminUser } from '../../entities/admin-user.entity';
 import { AppConfig } from '../../entities/app-config.entity';
@@ -317,30 +318,83 @@ export class AdminService {
     return { recordId, deleted: true };
   }
 
-  /** 应用配置列表 */
+  /** 应用配置列表（AppSecret 只返回是否已配置，不回显明文） */
   async getConfigs() {
     const configs = await this.configRepository.find({ order: { id: 'ASC' } });
-    return configs.map((item) => ({
+    const configMap = new Map(configs.map((item) => [item.configKey, item]));
+
+    const list: Array<{
+      id: number;
+      configKey: string;
+      configValue: string;
+      remark: string;
+      updatedAt: Date | null;
+    }> = configs.map((item) => ({
       id: item.id,
       configKey: item.configKey,
       configValue: item.configValue,
       remark: item.remark,
       updatedAt: item.updatedAt,
     }));
+
+    // 兼容历史数据：后台始终展示微信配置项
+    if (!configMap.has(CONFIG_KEYS.WX_APPID)) {
+      list.push({
+        id: 0,
+        configKey: CONFIG_KEYS.WX_APPID,
+        configValue: process.env.WX_APPID ?? '',
+        remark: '小程序 AppID，用于微信登录与房间二维码',
+        updatedAt: null,
+      });
+    }
+    if (!configMap.has(CONFIG_KEYS.WX_APP_SECRET)) {
+      list.push({
+        id: 0,
+        configKey: CONFIG_KEYS.WX_APP_SECRET,
+        configValue: '',
+        remark: '小程序 AppSecret，保存后不会回显',
+        updatedAt: null,
+      });
+    }
+
+    return list.map((item) => {
+      if (item.configKey === CONFIG_KEYS.WX_APPID) {
+        // 数据库未配置时展示环境变量中的当前值，便于迁移
+        return { ...item, configValue: item.configValue || process.env.WX_APPID || '' };
+      }
+      if (item.configKey === CONFIG_KEYS.WX_APP_SECRET) {
+        return {
+          ...item,
+          configValue: '',
+          secretConfigured: Boolean(item.configValue || process.env.WX_SECRET),
+        };
+      }
+      return item;
+    });
   }
 
   /** 按配置键更新或创建配置 */
   async updateConfig(configKey: string, dto: UpdateConfigDto, adminId: number, ip: string) {
+    const isWechatKey = configKey === CONFIG_KEYS.WX_APPID || configKey === CONFIG_KEYS.WX_APP_SECRET;
+    const value = isWechatKey ? dto.value.trim() : dto.value;
+
+    if (configKey === CONFIG_KEYS.WX_APPID && !value) {
+      throw new BadRequestException('AppID 不能为空');
+    }
+    if (configKey === CONFIG_KEYS.WX_APP_SECRET && !value) {
+      throw new BadRequestException('AppSecret 不能为空');
+    }
+
     let config = await this.configRepository.findOne({ where: { configKey } });
     if (config) {
-      config.configValue = dto.value;
+      config.configValue = value;
       if (dto.remark !== undefined) {
         config.remark = dto.remark;
       }
     } else {
       config = this.configRepository.create({
         configKey,
-        configValue: dto.value,
+        configValue: value,
         remark: dto.remark ?? '',
       });
     }
@@ -348,7 +402,13 @@ export class AdminService {
 
     await this.writeLog(adminId, '更新配置', `配置键 ${configKey} 更新成功`, ip);
     this.logger.log(`[后台配置管理] adminId=${adminId} configKey=${configKey} 更新成功`);
-    return { configKey, configValue: config.configValue };
+    return {
+      configKey,
+      configValue: configKey === CONFIG_KEYS.WX_APP_SECRET ? '' : config.configValue,
+      ...(configKey === CONFIG_KEYS.WX_APP_SECRET
+        ? { secretConfigured: Boolean(config.configValue) }
+        : {}),
+    };
   }
 
   /** 操作日志列表 */
