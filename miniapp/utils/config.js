@@ -2,10 +2,10 @@
  * @Author: Danson zheng
  * @Date: 2026-12-09
  * @Description: 小程序接口地址配置
- *               注意：本地联调时需在开发者工具中关闭「合法域名校验」；
- *               真机调试请把 BASE_URL 改为电脑局域网 IP，发布前改为线上 HTTPS 域名
+ *               线上环境固定使用 HTTPS 域名；
+ *               本地联调时可在开发者工具中关闭「合法域名校验」并临时改为本机地址
  */
-const BASE_URL = 'http://127.0.0.1:7320';
+const BASE_URL = 'https://jifen.huizhida.tech';
 
 /** 接口前缀 */
 const API_BASE_URL = `${BASE_URL}/api`;

@@ -13,10 +13,10 @@ import { AppConfig } from '../entities/app-config.entity';
 
 dotenv.config();
 
-/** 默认管理员账号 */
+/** 默认管理员账号（初始密码可通过 ADMIN_INIT_PASSWORD 覆盖） */
 const DEFAULT_ADMIN = {
   username: 'admin',
-  password: 'admin123',
+  password: process.env.ADMIN_INIT_PASSWORD || 'admin123',
   nickname: '超级管理员',
 };
 
@@ -59,6 +59,8 @@ async function bootstrap(): Promise<void> {
     synchronize: false,
     timezone: '+08:00',
     charset: 'utf8mb4',
+    // MySQL 8 默认 caching_sha2_password，容器内网连接允许获取服务端公钥
+    extra: { allowPublicKeyRetrieval: true },
   });
 
   await dataSource.initialize();
@@ -81,7 +83,7 @@ async function bootstrap(): Promise<void> {
         status: 1,
       }),
     );
-    console.log(`[种子数据] 管理员创建成功：${DEFAULT_ADMIN.username} / ${DEFAULT_ADMIN.password}（请尽快修改密码）`);
+    console.log(`[种子数据] 管理员创建成功：${DEFAULT_ADMIN.username}（初始密码请查看 ADMIN_INIT_PASSWORD）`);
   }
 
   // 写入默认配置（已存在则保留现有值，避免覆盖后台修改）

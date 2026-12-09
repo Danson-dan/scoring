@@ -124,6 +124,7 @@ npm run build     # 产物在 admin/dist
 | `WX_SECRET` | 小程序 AppSecret（密钥） | 控制台获取 |
 | `WX_QR_PAGE` | 小程序码跳转页面 | `pages/join/join` |
 | `STORAGE_DIR` | 二维码等运行时文件目录 | `storage` |
+| `ADMIN_INIT_PASSWORD` | `npm run seed` 创建管理员时使用的初始密码，未设置则默认 `admin123` | 部署时随机生成 |
 
 小程序接口地址在 `miniapp/utils/config.js` 中维护，不属于密钥。
 
@@ -132,7 +133,7 @@ npm run build     # 产物在 admin/dist
 `npm run seed` 首次执行时会创建：
 
 - 账号：`admin`
-- 密码：`admin123`
+- 密码：环境变量 `ADMIN_INIT_PASSWORD`；未设置时使用默认值 `admin123`
 
 已存在时不会覆盖。正式部署后请立即修改密码（更新 `admin_users` 表的 bcrypt 密码哈希，或后续扩展修改密码功能）。
 

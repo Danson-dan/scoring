@@ -42,6 +42,8 @@ import { UsersModule } from './modules/users/users.module';
         synchronize: false,
         timezone: '+08:00',
         charset: 'utf8mb4',
+        // MySQL 8 默认 caching_sha2_password，容器内网连接允许获取服务端公钥
+        extra: { allowPublicKeyRetrieval: true },
         logging: false,
       }),
     }),
