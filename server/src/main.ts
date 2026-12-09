@@ -30,6 +30,10 @@ async function bootstrap(): Promise<void> {
     }),
   );
 
+  // 内置默认头像目录（随代码发布，优先于运行时存储目录注册）
+  const publicAvatarDir = path.join(process.cwd(), 'public', 'avatars');
+  app.useStaticAssets(publicAvatarDir, { prefix: '/static/avatars/' });
+
   // 静态资源目录：存放房间二维码等运行时文件
   const storageDir = configService.get<string>('storageDir') ?? 'storage';
   const storageRoot = path.isAbsolute(storageDir) ? storageDir : path.join(process.cwd(), storageDir);

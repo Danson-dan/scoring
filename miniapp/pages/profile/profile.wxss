@@ -41,6 +41,17 @@
   color: #8a9a91;
 }
 
+.field-label-row {
+  display: flex;
+  align-items: center;
+}
+
+.label-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
+}
+
 .field-input {
   margin-top: 12rpx;
   height: 92rpx;
@@ -53,6 +64,32 @@
 
 .field-placeholder {
   color: #aab8b0;
+}
+
+/* 内置头像选择 */
+.avatar-picker {
+  width: 100%;
+  margin-top: 24rpx;
+}
+
+.avatar-options {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.avatar-option {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  border: 4rpx solid transparent;
+  box-sizing: border-box;
+  background: #f2f7f4;
+}
+
+.avatar-option-active {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 4rpx rgba(22, 163, 74, 0.14);
 }
 
 .profile-meta {
@@ -124,6 +161,17 @@
 
 .menu-hover {
   opacity: 0.7;
+}
+
+.menu-title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 14rpx;
 }
 
 .menu-title {

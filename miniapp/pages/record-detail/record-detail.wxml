@@ -19,7 +19,7 @@
   <view class="card detail-card">
     <view class="detail-row" wx:for="{{details}}" wx:key="userId">
       <view class="detail-avatar-wrap">
-        <image wx:if="{{item.avatar}}" class="detail-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <image wx:if="{{item.avatarUrl}}" class="detail-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
         <view wx:else class="detail-avatar avatar-fallback detail-avatar-fallback">{{item.initial}}</view>
       </view>
       <view class="detail-main">
@@ -56,8 +56,14 @@
 
   <!-- 删除操作 -->
   <view class="detail-actions">
-    <button class="btn-ghost" loading="{{deleting}}" bindtap="hideRecord">删除记录（仅自己不可见）</button>
-    <button wx:if="{{record.isOwner}}" class="btn-danger delete-all-btn" loading="{{deleting}}" bindtap="deleteAll">房主删除（所有参与者不可见）</button>
+    <button class="btn-ghost btn-with-icon" loading="{{deleting}}" bindtap="hideRecord">
+      <image class="btn-icon" src="/assets/icons/trash-red.png" mode="aspectFit" />
+      删除记录（仅自己不可见）
+    </button>
+    <button wx:if="{{record.isOwner}}" class="btn-danger btn-with-icon delete-all-btn" loading="{{deleting}}" bindtap="deleteAll">
+      <image class="btn-icon" src="/assets/icons/trash-red.png" mode="aspectFit" />
+      房主删除（所有参与者不可见）
+    </button>
   </view>
 </view>
 

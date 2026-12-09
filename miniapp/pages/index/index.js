@@ -5,6 +5,7 @@
  */
 const { request } = require('../../utils/request');
 const { ensureLogin, getUser } = require('../../utils/auth');
+const { resolveAssetUrl } = require('../../utils/config');
 const { initialOf } = require('../../utils/format');
 
 Page({
@@ -13,6 +14,8 @@ Page({
     user: null,
     /** 头像占位首字 */
     userInitial: '友',
+    /** 头像完整地址 */
+    userAvatarUrl: '',
     /** 个人统计 */
     stats: {
       totalGames: 0,
@@ -49,15 +52,18 @@ Page({
       const loginData = await ensureLogin();
       const user = loginData.user || getUser();
 
-      const [stats, activeRoom, config] = await Promise.all([
+      const [stats, activeRoom, config, profile] = await Promise.all([
         request({ url: '/users/stats', showError: false }),
         request({ url: '/users/active-room', showError: false }),
         request({ url: '/config', auth: false, showError: false }),
+        request({ url: '/users/profile', showError: false }),
       ]);
+      const currentUser = profile || user;
 
       this.setData({
-        user,
-        userInitial: initialOf(user && user.nickname),
+        user: currentUser,
+        userInitial: initialOf(currentUser && currentUser.nickname),
+        userAvatarUrl: resolveAssetUrl(currentUser && currentUser.avatar),
         stats: stats || this.data.stats,
         activeRoom: activeRoom || null,
         config: config || this.data.config,

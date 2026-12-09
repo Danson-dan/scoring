@@ -14,8 +14,14 @@
       placeholder-class="code-placeholder"
     />
 
-    <button class="btn-primary" loading="{{loading}}" bindtap="queryRoom">查询房间</button>
-    <button class="btn-ghost scan-btn" bindtap="scanJoin">扫码加入</button>
+    <button class="btn-primary btn-with-icon" loading="{{loading}}" bindtap="queryRoom">
+      <image class="btn-icon" src="/assets/icons/search-white.png" mode="aspectFit" />
+      查询房间
+    </button>
+    <button class="btn-ghost btn-with-icon scan-btn" bindtap="scanJoin">
+      <image class="btn-icon" src="/assets/icons/scan-green.png" mode="aspectFit" />
+      扫码加入
+    </button>
   </view>
 
   <!-- 房间预览 -->
@@ -37,13 +43,19 @@
       <text class="preview-value">{{preview.memberCount}} 人</text>
     </view>
 
-    <button wx:if="{{canEnter}}" class="btn-primary preview-btn" bindtap="enterRoom">进入房间</button>
+    <button wx:if="{{canEnter}}" class="btn-primary btn-with-icon preview-btn" bindtap="enterRoom">
+      <image class="btn-icon" src="/assets/icons/enter-white.png" mode="aspectFit" />
+      进入房间
+    </button>
     <button
       wx:elif="{{canJoin}}"
-      class="btn-primary preview-btn"
+      class="btn-primary btn-with-icon preview-btn"
       loading="{{joining}}"
       bindtap="joinRoom"
-    >加入房间</button>
+    >
+      <image class="btn-icon" src="/assets/icons/users-white.png" mode="aspectFit" />
+      加入房间
+    </button>
     <view wx:elif="{{preview.left}}" class="preview-hint">你已结算离开该房间，无法再次加入</view>
     <view wx:elif="{{preview.status === 'CLOSED'}}" class="preview-hint">房间已结束，无法加入</view>
     <view wx:else class="preview-hint">当前无法加入该房间</view>

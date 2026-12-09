@@ -3,12 +3,15 @@
   <!-- 个人资料 -->
   <view class="card profile-card">
     <view class="profile-avatar-wrap">
-      <image wx:if="{{user.avatar}}" class="profile-avatar" src="{{user.avatar}}" mode="aspectFill" />
+      <image wx:if="{{userAvatarUrl}}" class="profile-avatar" src="{{userAvatarUrl}}" mode="aspectFill" />
       <view wx:else class="profile-avatar profile-avatar-fallback">{{userInitial}}</view>
     </view>
 
     <view class="profile-field">
-      <view class="field-label">昵称</view>
+      <view class="field-label-row">
+        <image class="label-icon" src="/assets/icons/edit-green.png" mode="aspectFit" />
+        <text class="field-label">昵称（可修改）</text>
+      </view>
       <input
         class="field-input"
         value="{{nickname}}"
@@ -19,9 +22,27 @@
       />
     </view>
 
+    <view class="avatar-picker">
+      <view class="field-label">选择头像</view>
+      <view class="avatar-options">
+        <image
+          wx:for="{{avatarOptions}}"
+          wx:key="path"
+          class="avatar-option {{selectedAvatar === item.path ? 'avatar-option-active' : ''}}"
+          src="{{item.url}}"
+          mode="aspectFill"
+          data-path="{{item.path}}"
+          bindtap="selectAvatar"
+        />
+      </view>
+    </view>
+
     <view class="profile-meta" wx:if="{{joinedText}}">加入时间：{{joinedText}}</view>
 
-    <button class="btn-primary save-btn" loading="{{saving}}" bindtap="saveProfile">保存资料</button>
+    <button class="btn-primary btn-with-icon save-btn" loading="{{saving}}" bindtap="saveProfile">
+      <image class="btn-icon" src="/assets/icons/check-white.png" mode="aspectFit" />
+      保存资料
+    </button>
   </view>
 
   <!-- 个人统计 -->
@@ -50,11 +71,17 @@
   <!-- 菜单 -->
   <view class="card menu-card">
     <view class="menu-item" bindtap="goRecords" hover-class="menu-hover">
-      <view class="menu-title">我的对局记录</view>
+      <view class="menu-title-wrap">
+        <image class="menu-icon" src="/assets/icons/history-green.png" mode="aspectFit" />
+        <text class="menu-title">我的对局记录</text>
+      </view>
       <view class="menu-arrow">›</view>
     </view>
     <view class="menu-item" bindtap="goAbout" hover-class="menu-hover">
-      <view class="menu-title">使用说明与免责声明</view>
+      <view class="menu-title-wrap">
+        <image class="menu-icon" src="/assets/icons/info-green.png" mode="aspectFit" />
+        <text class="menu-title">使用说明与免责声明</text>
+      </view>
       <view class="menu-arrow">›</view>
     </view>
     <view class="menu-item menu-item-last">

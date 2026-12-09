@@ -12,6 +12,7 @@ import { RoomMember } from '../../entities/room-member.entity';
 import { Room } from '../../entities/room.entity';
 import { User } from '../../entities/user.entity';
 import { MEMBER_STATUS, ROOM_STATUS } from '../../common/constants/status.constants';
+import { pickDefaultAvatar } from '../../common/constants/default-avatars';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 
 @Injectable()
@@ -31,6 +32,12 @@ export class UsersService {
     const user = await this.userRepository.findOne({ where: { id: userId } });
     if (!user) {
       throw new NotFoundException('用户不存在');
+    }
+    // 历史用户头像为空时补发随机内置头像
+    if (!user.avatar) {
+      user.avatar = pickDefaultAvatar();
+      await this.userRepository.save(user);
+      this.logger.log(`[资料查询] userId=${userId} 补发默认头像 ${user.avatar}`);
     }
     return {
       id: user.id,

@@ -4,7 +4,7 @@
   <view class="hero">
     <view class="user-row">
       <view class="avatar-wrap">
-        <image wx:if="{{user.avatar}}" class="avatar" src="{{user.avatar}}" mode="aspectFill" />
+        <image wx:if="{{userAvatarUrl}}" class="avatar" src="{{userAvatarUrl}}" mode="aspectFill" />
         <view wx:else class="avatar avatar-fallback">{{userInitial}}</view>
       </view>
       <view class="user-meta">
@@ -37,24 +37,31 @@
       <view class="active-room-name">{{activeRoom.name}}</view>
       <view class="active-room-sub">房间码 {{activeRoom.roomCode}} · {{activeRoom.status === 'PLAYING' ? '计分中' : '等待开局'}}</view>
     </view>
-    <view class="active-room-action">继续进入</view>
+    <view class="active-room-action">
+      <image class="active-room-icon" src="/assets/icons/enter-white.png" mode="aspectFit" />
+      <text>继续进入</text>
+    </view>
   </view>
 
   <!-- 功能入口 -->
   <view class="action-grid">
     <view class="action-card action-primary" bindtap="createRoom" hover-class="action-hover">
+      <image class="action-icon" src="/assets/icons/home-plus-green.png" mode="aspectFit" />
       <view class="action-title">创建房间</view>
       <view class="action-desc">开一个房间，邀请朋友加入</view>
     </view>
     <view class="action-card" bindtap="goJoin" hover-class="action-hover">
+      <image class="action-icon" src="/assets/icons/users-green.png" mode="aspectFit" />
       <view class="action-title">加入房间</view>
       <view class="action-desc">输入 6 位房间码</view>
     </view>
     <view class="action-card" bindtap="scanJoin" hover-class="action-hover">
+      <image class="action-icon" src="/assets/icons/scan-green.png" mode="aspectFit" />
       <view class="action-title">扫码加入</view>
       <view class="action-desc">扫描朋友的房间二维码</view>
     </view>
     <view class="action-card" bindtap="goRecords" hover-class="action-hover">
+      <image class="action-icon" src="/assets/icons/history-green.png" mode="aspectFit" />
       <view class="action-title">对局记录</view>
       <view class="action-desc">查看历史明细</view>
     </view>
@@ -66,6 +73,9 @@
     <view class="disclaimer-text">
       {{config.disclaimerText || '本工具仅用于朋友聚会娱乐计分，不涉及任何金钱操作。'}}
     </view>
-    <view class="disclaimer-link" bindtap="goAbout">查看完整使用说明</view>
+    <view class="disclaimer-link" bindtap="goAbout">
+      <image class="link-icon" src="/assets/icons/info-green.png" mode="aspectFit" />
+      <text>查看完整使用说明</text>
+    </view>
   </view>
 </view>

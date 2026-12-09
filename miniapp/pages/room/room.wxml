@@ -13,9 +13,18 @@
       <view class="status-badge status-{{room.status}}">{{statusText}}</view>
     </view>
     <view class="header-actions">
-      <button class="head-btn" open-type="share">邀请好友</button>
-      <button class="head-btn" bindtap="openQr">房间二维码</button>
-      <button class="head-btn" bindtap="copyCode">复制房间码</button>
+      <button class="head-btn btn-with-icon" open-type="share">
+        <image class="btn-icon-sm" src="/assets/icons/share-green.png" mode="aspectFit" />
+        邀请好友
+      </button>
+      <button class="head-btn btn-with-icon" bindtap="openQr">
+        <image class="btn-icon-sm" src="/assets/icons/qr-green.png" mode="aspectFit" />
+        房间二维码
+      </button>
+      <button class="head-btn btn-with-icon" bindtap="copyCode">
+        <image class="btn-icon-sm" src="/assets/icons/copy-green.png" mode="aspectFit" />
+        复制房间码
+      </button>
     </view>
   </view>
 
@@ -40,7 +49,7 @@
       hover-class="member-hover"
     >
       <view class="avatar-wrap">
-        <image wx:if="{{item.avatar}}" class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <image wx:if="{{item.avatarUrl}}" class="avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
         <view wx:else class="avatar avatar-fallback">{{item.initial}}</view>
         <view wx:if="{{item.isOwner}}" class="owner-tag">房主</view>
       </view>
@@ -53,13 +62,25 @@
 
   <!-- 房主操作 -->
   <view wx:if="{{isOwner}}" class="control-card">
-    <button wx:if="{{room.status === 'WAITING'}}" class="btn-primary" bindtap="startRound">开始新一局</button>
-    <button wx:elif="{{room.status === 'PLAYING'}}" class="btn-primary" bindtap="endRound">结束本局并归档</button>
-    <button wx:if="{{room.status !== 'CLOSED'}}" class="btn-danger close-room-btn" bindtap="closeRoom">结束房间</button>
+    <button wx:if="{{room.status === 'WAITING'}}" class="btn-primary btn-with-icon" bindtap="startRound">
+      <image class="btn-icon" src="/assets/icons/play-white.png" mode="aspectFit" />
+      开始新一局
+    </button>
+    <button wx:elif="{{room.status === 'PLAYING'}}" class="btn-primary btn-with-icon" bindtap="endRound">
+      <image class="btn-icon" src="/assets/icons/flag-white.png" mode="aspectFit" />
+      结束本局并归档
+    </button>
+    <button wx:if="{{room.status !== 'CLOSED'}}" class="btn-danger btn-with-icon close-room-btn" bindtap="closeRoom">
+      <image class="btn-icon" src="/assets/icons/close-red.png" mode="aspectFit" />
+      结束房间
+    </button>
   </view>
   <!-- 成员操作 -->
   <view wx:else class="control-card">
-    <button wx:if="{{room.status === 'WAITING'}}" class="btn-secondary" bindtap="leaveRoom">结算离开房间</button>
+    <button wx:if="{{room.status === 'WAITING'}}" class="btn-secondary btn-with-icon" bindtap="leaveRoom">
+      <image class="btn-icon" src="/assets/icons/exit-green.png" mode="aspectFit" />
+      结算离开房间
+    </button>
     <view wx:else class="hint-center">对局进行中，结束后可与房主结算离开</view>
   </view>
 
@@ -89,7 +110,10 @@
           class="revoke-btn"
           data-id="{{item.id}}"
           catchtap="revokeLog"
-        >撤销</button>
+        >
+          <image class="revoke-icon" src="/assets/icons/trash-red.png" mode="aspectFit" />
+          撤销
+        </button>
       </view>
     </view>
   </view>
@@ -107,7 +131,10 @@
       </view>
       <view class="qr-code-text">{{room.roomCode}}</view>
       <view class="qr-tip">让朋友用微信扫码，或复制房间码加入</view>
-      <button class="btn-secondary qr-btn" bindtap="copyCode">复制房间码</button>
+      <button class="btn-secondary btn-with-icon qr-btn" bindtap="copyCode">
+        <image class="btn-icon" src="/assets/icons/copy-green.png" mode="aspectFit" />
+        复制房间码
+      </button>
       <button class="btn-ghost qr-btn" bindtap="closeQr">关闭</button>
     </view>
   </view>
@@ -124,12 +151,18 @@
           class="mode-item {{scoreMode === 'add' ? 'mode-active' : ''}}"
           data-mode="add"
           bindtap="switchScoreMode"
-        >加分</view>
+        >
+          <image class="mode-icon" src="/assets/icons/plus-green.png" mode="aspectFit" />
+          加分
+        </view>
         <view
           class="mode-item {{scoreMode === 'minus' ? 'mode-active mode-minus' : ''}}"
           data-mode="minus"
           bindtap="switchScoreMode"
-        >减分</view>
+        >
+          <image class="mode-icon" src="/assets/icons/minus-red.png" mode="aspectFit" />
+          减分
+        </view>
       </view>
 
       <input
@@ -158,7 +191,10 @@
         placeholder-class="input-placeholder"
       />
 
-      <button class="btn-primary" loading="{{submitting}}" bindtap="submitScore">确认{{scoreMode === 'add' ? '加分' : '减分'}}</button>
+      <button class="btn-primary btn-with-icon" loading="{{submitting}}" bindtap="submitScore">
+        <image class="btn-icon" src="/assets/icons/check-white.png" mode="aspectFit" />
+        确认{{scoreMode === 'add' ? '加分' : '减分'}}
+      </button>
       <button class="btn-ghost sheet-cancel" bindtap="closeScoreSheet">取消</button>
     </view>
   </view>

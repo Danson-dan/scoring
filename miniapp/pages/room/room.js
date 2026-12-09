@@ -7,7 +7,7 @@
 const { request } = require('../../utils/request');
 const { ensureLogin } = require('../../utils/auth');
 const { formatTime, signScore, initialOf, roomStatusText } = require('../../utils/format');
-const { STATIC_BASE_URL } = require('../../utils/config');
+const { resolveAssetUrl } = require('../../utils/config');
 
 Page({
   data: {
@@ -182,6 +182,7 @@ Page({
       return {
         ...member,
         initial: initialOf(member.nickname),
+        avatarUrl: resolveAssetUrl(member.avatar),
         mainScoreText: signScore(mainScore),
         scoreLabel: currentRound ? '本局' : '累计',
         subText: currentRound ? `累计 ${signScore(member.roomTotal)}` : '等待开局',
@@ -342,7 +343,7 @@ Page({
     this.setData({ qrLoading: true });
     try {
       const data = await request({ url: `/rooms/${this.data.roomId}/qrcode` });
-      this.setData({ qrUrl: `${STATIC_BASE_URL}${data.url}` });
+      this.setData({ qrUrl: resolveAssetUrl(data.url) });
     } catch (error) {
       this.setData({ qrError: '二维码生成失败，请检查服务端微信配置，或直接分享房间码' });
     } finally {

@@ -78,6 +78,27 @@ button::after {
   opacity: 0.75;
 }
 
+/* 按钮内图标 */
+.btn-with-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+  flex-shrink: 0;
+}
+
+.btn-icon-sm {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 6rpx;
+  flex-shrink: 0;
+}
+
 /* 头像 */
 .avatar {
   width: 96rpx;

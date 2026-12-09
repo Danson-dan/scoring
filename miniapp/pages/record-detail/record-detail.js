@@ -5,6 +5,7 @@
  */
 const { request } = require('../../utils/request');
 const { ensureLogin, getUser } = require('../../utils/auth');
+const { resolveAssetUrl } = require('../../utils/config');
 const { formatTime, signScore, initialOf, resultText } = require('../../utils/format');
 
 Page({
@@ -46,6 +47,7 @@ Page({
       const details = (data.details || []).map((item) => ({
         ...item,
         initial: initialOf(item.nickname),
+        avatarUrl: resolveAssetUrl(item.avatar),
         scoreText: signScore(item.score),
         scoreClass: item.score > 0 ? 'score-up' : item.score < 0 ? 'score-down' : '',
         resultText: resultText(item.result),

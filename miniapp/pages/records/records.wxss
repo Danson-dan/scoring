@@ -83,6 +83,14 @@
   line-height: 1;
 }
 
+.empty-icon {
+  display: block;
+  width: 104rpx;
+  height: 104rpx;
+  margin: 0 auto 20rpx;
+  opacity: 0.35;
+}
+
 .empty-title {
   font-size: 28rpx;
   font-weight: 500;

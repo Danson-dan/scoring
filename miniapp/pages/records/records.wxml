@@ -31,6 +31,7 @@
   </view>
 
   <view wx:if="{{loaded && !list.length}}" class="empty">
+    <image class="empty-icon" src="/assets/icons/history-green.png" mode="aspectFit" />
     <view class="empty-title">还没有对局记录</view>
     <view class="empty-sub">创建房间并完成一局后，记录会出现在这里</view>
   </view>

@@ -10,11 +10,26 @@ const BASE_URL = 'http://127.0.0.1:7320';
 /** 接口前缀 */
 const API_BASE_URL = `${BASE_URL}/api`;
 
-/** 静态资源前缀（二维码等） */
+/** 静态资源前缀（二维码、内置头像等） */
 const STATIC_BASE_URL = BASE_URL;
+
+/**
+ * 把服务端返回的相对资源路径补全为完整地址
+ * 已是 http(s) 地址时原样返回
+ */
+function resolveAssetUrl(url) {
+  if (!url) {
+    return '';
+  }
+  if (/^https?:\/\//i.test(url)) {
+    return url;
+  }
+  return `${STATIC_BASE_URL}${url.charAt(0) === '/' ? '' : '/'}${url}`;
+}
 
 module.exports = {
   BASE_URL,
   API_BASE_URL,
   STATIC_BASE_URL,
+  resolveAssetUrl,
 };

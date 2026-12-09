@@ -8,6 +8,7 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../../entities/user.entity';
+import { pickDefaultAvatar } from '../../common/constants/default-avatars';
 import { WechatService } from '../wechat/wechat.service';
 import { LoginDto } from './dto/login.dto';
 
@@ -31,7 +32,8 @@ export class AuthService {
         this.userRepository.create({
           openid: session.openid,
           nickname: dto.nickname?.trim() || '微信用户',
-          avatar: dto.avatar ?? '',
+          // 新用户随机分配一个内置头像
+          avatar: dto.avatar || pickDefaultAvatar(),
         }),
       );
       this.logger.log(`[用户注册] 新用户创建成功 userId=${user.id}`);
@@ -39,14 +41,20 @@ export class AuthService {
       if (user.status !== 1) {
         throw new ForbiddenException('账号已被禁用，请联系管理员');
       }
-      // 同步最新的昵称头像，便于后续展示
-      if (dto.nickname || dto.avatar) {
-        if (dto.nickname) {
-          user.nickname = dto.nickname.trim();
-        }
-        if (dto.avatar) {
-          user.avatar = dto.avatar;
-        }
+      // 同步最新的昵称头像；历史空头像用户补发随机内置头像
+      let changed = false;
+      if (dto.nickname) {
+        user.nickname = dto.nickname.trim();
+        changed = true;
+      }
+      if (dto.avatar) {
+        user.avatar = dto.avatar;
+        changed = true;
+      } else if (!user.avatar) {
+        user.avatar = pickDefaultAvatar();
+        changed = true;
+      }
+      if (changed) {
         await this.userRepository.save(user);
       }
       this.logger.log(`[用户登录] 老用户登录成功 userId=${user.id}`);

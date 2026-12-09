@@ -117,6 +117,8 @@
 }
 
 .active-room-action {
+  display: flex;
+  align-items: center;
   flex-shrink: 0;
   margin-left: 24rpx;
   padding: 12rpx 24rpx;
@@ -124,6 +126,12 @@
   background: rgba(255, 255, 255, 0.18);
   font-size: 24rpx;
   color: #ffffff;
+}
+
+.active-room-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 6rpx;
 }
 
 /* 功能入口 */
@@ -150,6 +158,12 @@
 .action-hover {
   transform: scale(0.98);
   opacity: 0.9;
+}
+
+.action-icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 18rpx;
 }
 
 .action-title {
@@ -188,8 +202,16 @@
 }
 
 .disclaimer-link {
+  display: flex;
+  align-items: center;
   margin-top: 20rpx;
   font-size: 24rpx;
   font-weight: 500;
   color: #16a34a;
+}
+
+.link-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
 }
