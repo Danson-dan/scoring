@@ -1,0 +1,69 @@
+<!-- 对局详情 -->
+<view wx:if="{{record}}" class="page detail-page">
+  <!-- 概要 -->
+  <view class="card summary-card">
+    <view class="summary-head">
+      <view class="summary-name">{{record.roomName}}</view>
+      <view class="tag {{myDetail.resultClass}}">{{myDetail.resultText}}</view>
+    </view>
+    <view class="summary-meta">房间码 {{record.roomCode}} · {{record.memberCount}} 人</view>
+    <view class="summary-meta">{{record.startedText}} 至 {{record.endedText}}</view>
+    <view class="summary-score-row">
+      <view class="summary-score-label">我的本局得分</view>
+      <view class="summary-score {{myDetail.scoreClass}}">{{myDetail.scoreText}}</view>
+    </view>
+  </view>
+
+  <!-- 成员明细 -->
+  <view class="section-title">本局明细</view>
+  <view class="card detail-card">
+    <view class="detail-row" wx:for="{{details}}" wx:key="userId">
+      <view class="detail-avatar-wrap">
+        <image wx:if="{{item.avatar}}" class="detail-avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view wx:else class="detail-avatar avatar-fallback detail-avatar-fallback">{{item.initial}}</view>
+      </view>
+      <view class="detail-main">
+        <view class="detail-name">
+          {{item.nickname || '微信用户'}}
+          <text wx:if="{{item.userId === myUserId}}" class="me-tag">我</text>
+        </view>
+        <view class="tag {{item.resultClass}} detail-result">{{item.resultText}}</view>
+      </view>
+      <view class="detail-score {{item.scoreClass}}">{{item.scoreText}}</view>
+    </view>
+  </view>
+
+  <!-- 计分流水 -->
+  <view class="section-title">计分流水</view>
+  <view class="card log-card" wx:if="{{logs.length}}">
+    <view class="log-item {{item.revoked ? 'log-revoked' : ''}}" wx:for="{{logs}}" wx:key="id">
+      <view class="log-row">
+        <view class="log-main">
+          <text class="log-actor">{{item.operatorNickname || '成员'}}</text>
+          <text class="log-arrow">→</text>
+          <text class="log-target">{{item.targetNickname || '成员'}}</text>
+        </view>
+        <text class="log-delta {{item.deltaClass}}">{{item.deltaText}}</text>
+      </view>
+      <view class="log-meta">
+        <text>{{item.timeText}}</text>
+        <text wx:if="{{item.remark}}"> · {{item.remark}}</text>
+        <text wx:if="{{item.revoked}}"> · 已撤销</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty">本局没有计分流水</view>
+
+  <!-- 删除操作 -->
+  <view class="detail-actions">
+    <button class="btn-ghost" loading="{{deleting}}" bindtap="hideRecord">删除记录（仅自己不可见）</button>
+    <button wx:if="{{record.isOwner}}" class="btn-danger delete-all-btn" loading="{{deleting}}" bindtap="deleteAll">房主删除（所有参与者不可见）</button>
+  </view>
+</view>
+
+<view wx:elif="{{loading}}" class="page">
+  <view class="empty">记录加载中…</view>
+</view>
+<view wx:else class="page">
+  <view class="empty">记录加载失败，请稍后重试</view>
+</view>

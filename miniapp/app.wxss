@@ -1,0 +1,173 @@
+/**
+ * @Author: Danson zheng
+ * @Date: 2026-12-09
+ * @Description: 全局样式，统一配色、卡片、按钮与通用布局
+ */
+
+page {
+  background: #f4f7f5;
+  color: #15241c;
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx calc(48rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 28rpx rgba(21, 36, 28, 0.05);
+}
+
+/* 去掉微信按钮默认边框 */
+button::after {
+  border: none;
+}
+
+/* 主按钮 */
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-ghost {
+  height: 92rpx;
+  line-height: 92rpx;
+  padding: 0 32rpx;
+  margin: 0;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.btn-primary {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.btn-primary[disabled] {
+  background: #a8d5b8;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #e8f5ee;
+  color: #15803d;
+}
+
+.btn-danger {
+  background: #fdecec;
+  color: #d64545;
+}
+
+.btn-ghost {
+  background: #f2f5f3;
+  color: #5d6f65;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-danger:active,
+.btn-ghost:active {
+  opacity: 0.75;
+}
+
+/* 头像 */
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #e8f5ee;
+  flex-shrink: 0;
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #15803d;
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+/* 区块标题 */
+.section-title {
+  display: flex;
+  align-items: baseline;
+  margin: 36rpx 8rpx 20rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #15241c;
+}
+
+.section-sub {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  font-weight: 400;
+  color: #8a9a91;
+}
+
+/* 空状态 */
+.empty {
+  padding: 64rpx 32rpx;
+  text-align: center;
+  color: #9aa9a0;
+  font-size: 26rpx;
+}
+
+/* 通用提示 */
+.hint {
+  font-size: 24rpx;
+  color: #8a9a91;
+  line-height: 1.6;
+}
+
+.hint-center {
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8a9a91;
+}
+
+/* 分数颜色 */
+.score-up {
+  color: #16a34a;
+}
+
+.score-down {
+  color: #d64545;
+}
+
+/* 小标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64rpx;
+  padding: 0 12rpx;
+  height: 36rpx;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.tag-win {
+  background: #e8f5ee;
+  color: #15803d;
+}
+
+.tag-lose {
+  background: #fdecec;
+  color: #d64545;
+}
+
+.tag-draw {
+  background: #f2f5f3;
+  color: #6b7f74;
+}

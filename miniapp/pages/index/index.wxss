@@ -1,0 +1,195 @@
+/**
+ * @Author: Danson zheng
+ * @Date: 2026-12-09
+ * @Description: 首页样式
+ */
+
+.home {
+  padding-top: 32rpx;
+}
+
+.hero {
+  padding: 8rpx 8rpx 0;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0 32rpx;
+}
+
+.avatar-wrap {
+  position: relative;
+}
+
+.user-meta {
+  margin-left: 24rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.greeting {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #15241c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.greeting-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a9a91;
+}
+
+.stats-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 36rpx 16rpx;
+  box-shadow: 0 10rpx 32rpx rgba(21, 36, 28, 0.05);
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #15241c;
+  line-height: 1.2;
+}
+
+.stat-unit {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #6b7f74;
+}
+
+.stat-label {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8a9a91;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 56rpx;
+  background: #edf2ee;
+}
+
+/* 当前房间 */
+.active-room {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+  box-shadow: 0 16rpx 36rpx rgba(21, 128, 61, 0.2);
+}
+
+.card-hover {
+  opacity: 0.92;
+}
+
+.active-room-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.active-room-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.active-room-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.active-room-action {
+  flex-shrink: 0;
+  margin-left: 24rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+/* 功能入口 */
+.action-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 24rpx -8rpx 0;
+}
+
+.action-card {
+  width: calc(50% - 16rpx);
+  margin: 8rpx;
+  padding: 32rpx 28rpx;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 8rpx 28rpx rgba(21, 36, 28, 0.05);
+}
+
+.action-primary {
+  background: #e8f5ee;
+}
+
+.action-hover {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.action-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #15241c;
+}
+
+.action-primary .action-title {
+  color: #15803d;
+}
+
+.action-desc {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #8a9a91;
+  line-height: 1.5;
+}
+
+/* 免责声明 */
+.disclaimer-card {
+  margin-top: 24rpx;
+}
+
+.disclaimer-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #15241c;
+}
+
+.disclaimer-text {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #7b8a82;
+}
+
+.disclaimer-link {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #16a34a;
+}

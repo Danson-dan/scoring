@@ -1,0 +1,203 @@
+/**
+ * @Author: Danson zheng
+ * @Date: 2026-12-09
+ * @Description: 对局详情页样式
+ */
+
+.detail-page {
+  padding-top: 24rpx;
+}
+
+/* 概要 */
+.summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #15241c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-meta {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #8a9a91;
+}
+
+.summary-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f1f5f2;
+}
+
+.summary-score-label {
+  font-size: 26rpx;
+  color: #6b7f74;
+}
+
+.summary-score {
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1;
+  color: #15241c;
+}
+
+/* 明细 */
+.detail-card {
+  padding: 8rpx 32rpx;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f1f5f2;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.detail-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #e8f5ee;
+}
+
+.detail-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.detail-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.detail-name {
+  max-width: 60%;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #15241c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.me-tag {
+  margin-left: 10rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  background: #e8f5ee;
+  font-size: 20rpx;
+  color: #15803d;
+}
+
+.detail-result {
+  margin-left: 12rpx;
+}
+
+.detail-score {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #15241c;
+}
+
+/* 流水 */
+.log-card {
+  padding: 8rpx 32rpx;
+}
+
+.log-item {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f1f5f2;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-revoked {
+  opacity: 0.55;
+}
+
+.log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.log-main {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  color: #15241c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-actor,
+.log-target {
+  font-weight: 500;
+}
+
+.log-arrow {
+  margin: 0 10rpx;
+  color: #9aa9a0;
+}
+
+.log-delta {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.log-delta.up {
+  color: #16a34a;
+}
+
+.log-delta.down {
+  color: #d64545;
+}
+
+.log-meta {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9aa9a0;
+}
+
+/* 删除 */
+.detail-actions {
+  margin-top: 36rpx;
+}
+
+.delete-all-btn {
+  margin-top: 20rpx;
+}

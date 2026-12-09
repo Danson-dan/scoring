@@ -1,0 +1,19 @@
+<!-- 使用说明与免责声明 -->
+<view class="page about-page">
+  <view class="about-header">
+    <view class="about-name">{{config.appName}}</view>
+    <view class="about-sub">朋友聚会娱乐计分小工具</view>
+  </view>
+
+  <view class="card about-card">
+    <view class="about-title">使用说明</view>
+    <text class="about-text pre-line">{{config.usageText}}</text>
+  </view>
+
+  <view class="card about-card disclaimer-main">
+    <view class="about-title">免责声明</view>
+    <text class="about-text pre-line">{{config.disclaimerText}}</text>
+  </view>
+
+  <view class="about-footer">请自觉遵守中华人民共和国法律法规</view>
+</view>

@@ -1,0 +1,59 @@
+/**
+ * @Author: Danson zheng
+ * @Date: 2026-12-09
+ * @Description: 使用说明页样式
+ */
+
+.about-page {
+  padding-top: 32rpx;
+}
+
+.about-header {
+  padding: 8rpx 8rpx 28rpx;
+}
+
+.about-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #15241c;
+}
+
+.about-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8a9a91;
+}
+
+.about-card {
+  margin-bottom: 20rpx;
+}
+
+.about-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #15241c;
+}
+
+.about-text {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #5d6f65;
+}
+
+.pre-line {
+  white-space: pre-line;
+}
+
+.disclaimer-main {
+  background: #f7faf8;
+  border: 1rpx solid #e3efe7;
+}
+
+.about-footer {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #aab8b0;
+}

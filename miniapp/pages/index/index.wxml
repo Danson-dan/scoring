@@ -1,0 +1,71 @@
+<!-- 首页：个人统计、当前房间与功能入口 -->
+<view class="page home">
+  <!-- 用户与统计 -->
+  <view class="hero">
+    <view class="user-row">
+      <view class="avatar-wrap">
+        <image wx:if="{{user.avatar}}" class="avatar" src="{{user.avatar}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-fallback">{{userInitial}}</view>
+      </view>
+      <view class="user-meta">
+        <view class="greeting">{{user.nickname || '微信用户'}}</view>
+        <view class="greeting-sub">轻松记录每一次积分变化</view>
+      </view>
+    </view>
+
+    <view class="stats-card">
+      <view class="stat">
+        <view class="stat-value">{{stats.totalGames}}</view>
+        <view class="stat-label">总场数</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat">
+        <view class="stat-value">{{stats.wins}}</view>
+        <view class="stat-label">胜场</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat">
+        <view class="stat-value">{{stats.winRate}}<text class="stat-unit">%</text></view>
+        <view class="stat-label">胜率</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 当前房间 -->
+  <view wx:if="{{activeRoom}}" class="card active-room" bindtap="enterActiveRoom" hover-class="card-hover">
+    <view class="active-room-main">
+      <view class="active-room-name">{{activeRoom.name}}</view>
+      <view class="active-room-sub">房间码 {{activeRoom.roomCode}} · {{activeRoom.status === 'PLAYING' ? '计分中' : '等待开局'}}</view>
+    </view>
+    <view class="active-room-action">继续进入</view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="action-grid">
+    <view class="action-card action-primary" bindtap="createRoom" hover-class="action-hover">
+      <view class="action-title">创建房间</view>
+      <view class="action-desc">开一个房间，邀请朋友加入</view>
+    </view>
+    <view class="action-card" bindtap="goJoin" hover-class="action-hover">
+      <view class="action-title">加入房间</view>
+      <view class="action-desc">输入 6 位房间码</view>
+    </view>
+    <view class="action-card" bindtap="scanJoin" hover-class="action-hover">
+      <view class="action-title">扫码加入</view>
+      <view class="action-desc">扫描朋友的房间二维码</view>
+    </view>
+    <view class="action-card" bindtap="goRecords" hover-class="action-hover">
+      <view class="action-title">对局记录</view>
+      <view class="action-desc">查看历史明细</view>
+    </view>
+  </view>
+
+  <!-- 简要说明与免责声明 -->
+  <view class="card disclaimer-card">
+    <view class="disclaimer-title">简要说明与免责声明</view>
+    <view class="disclaimer-text">
+      {{config.disclaimerText || '本工具仅用于朋友聚会娱乐计分，不涉及任何金钱操作。'}}
+    </view>
+    <view class="disclaimer-link" bindtap="goAbout">查看完整使用说明</view>
+  </view>
+</view>

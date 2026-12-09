@@ -1,0 +1,150 @@
+/**
+ * @Author: Danson zheng
+ * @Date: 2026-12-09
+ * @Description: 我的页面样式
+ */
+
+.profile-page {
+  padding-top: 32rpx;
+}
+
+/* 资料卡片 */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 50%;
+  background: #e8f5ee;
+}
+
+.profile-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: 600;
+  color: #15803d;
+}
+
+.profile-field {
+  width: 100%;
+  margin-top: 32rpx;
+}
+
+.field-label {
+  font-size: 24rpx;
+  color: #8a9a91;
+}
+
+.field-input {
+  margin-top: 12rpx;
+  height: 92rpx;
+  padding: 0 24rpx;
+  background: #f7faf8;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  color: #15241c;
+}
+
+.field-placeholder {
+  color: #aab8b0;
+}
+
+.profile-meta {
+  width: 100%;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #aab8b0;
+}
+
+.save-btn {
+  width: 100%;
+  margin-top: 28rpx;
+}
+
+/* 统计 */
+.profile-stats {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 32rpx 12rpx;
+}
+
+.pstat {
+  flex: 1;
+  text-align: center;
+}
+
+.pstat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #15241c;
+}
+
+.pstat-unit {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #6b7f74;
+}
+
+.pstat-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a9a91;
+}
+
+.pstat-divider {
+  width: 1rpx;
+  height: 44rpx;
+  background: #edf2ee;
+}
+
+/* 菜单 */
+.menu-card {
+  margin-top: 24rpx;
+  padding: 0 32rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 104rpx;
+  border-bottom: 1rpx solid #f1f5f2;
+}
+
+.menu-item-last {
+  border-bottom: none;
+}
+
+.menu-hover {
+  opacity: 0.7;
+}
+
+.menu-title {
+  font-size: 28rpx;
+  color: #15241c;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #c3cec8;
+  line-height: 1;
+}
+
+.menu-value {
+  font-size: 24rpx;
+  color: #aab8b0;
+}
+
+.profile-footer {
+  margin-top: 40rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #aab8b0;
+}

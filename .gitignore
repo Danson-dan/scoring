@@ -11,6 +11,9 @@ coverage/
 # 运行时上传文件（二维码等）
 server/storage/
 
+# 小程序开发者工具个人配置
+miniapp/project.private.config.json
+
 # 系统与编辑器文件
 .DS_Store
 *.log

@@ -1,0 +1,172 @@
+<!-- 房间页：成员计分、流水与房主控制 -->
+<view class="page room-page" wx:if="{{room}}">
+  <!-- 房间头部 -->
+  <view class="card room-header">
+    <view class="room-head-row">
+      <view class="room-head-main">
+        <view class="room-name">{{room.name}}</view>
+        <view class="room-code-row">
+          <text class="room-code-label">房间码</text>
+          <text class="room-code">{{room.roomCode}}</text>
+        </view>
+      </view>
+      <view class="status-badge status-{{room.status}}">{{statusText}}</view>
+    </view>
+    <view class="header-actions">
+      <button class="head-btn" open-type="share">邀请好友</button>
+      <button class="head-btn" bindtap="openQr">房间二维码</button>
+      <button class="head-btn" bindtap="copyCode">复制房间码</button>
+    </view>
+  </view>
+
+  <!-- 局状态 -->
+  <view wx:if="{{currentRound}}" class="round-banner">
+    <view class="round-dot"></view>
+    <view class="round-text">第 {{currentRound.roundNo}} 局计分中 · 点击成员头像即可加减分</view>
+  </view>
+  <view wx:else class="round-banner round-banner-idle">
+    <view class="round-text">{{statusText}} · 等待房主开始新一局</view>
+  </view>
+
+  <!-- 成员列表 -->
+  <view class="section-title">房间成员 <text class="section-sub">{{members.length}} 人</text></view>
+  <view class="member-grid">
+    <view
+      class="member-card"
+      wx:for="{{members}}"
+      wx:key="userId"
+      data-userid="{{item.userId}}"
+      bindtap="openScoreSheet"
+      hover-class="member-hover"
+    >
+      <view class="avatar-wrap">
+        <image wx:if="{{item.avatar}}" class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-fallback">{{item.initial}}</view>
+        <view wx:if="{{item.isOwner}}" class="owner-tag">房主</view>
+      </view>
+      <view class="member-name">{{item.nickname}}</view>
+      <view class="member-main-score {{item.scoreClass}}">{{item.mainScoreText}}</view>
+      <view class="member-score-label">{{item.scoreLabel}}</view>
+      <view class="member-sub">{{item.subText}}</view>
+    </view>
+  </view>
+
+  <!-- 房主操作 -->
+  <view wx:if="{{isOwner}}" class="control-card">
+    <button wx:if="{{room.status === 'WAITING'}}" class="btn-primary" bindtap="startRound">开始新一局</button>
+    <button wx:elif="{{room.status === 'PLAYING'}}" class="btn-primary" bindtap="endRound">结束本局并归档</button>
+    <button wx:if="{{room.status !== 'CLOSED'}}" class="btn-danger close-room-btn" bindtap="closeRoom">结束房间</button>
+  </view>
+  <!-- 成员操作 -->
+  <view wx:else class="control-card">
+    <button wx:if="{{room.status === 'WAITING'}}" class="btn-secondary" bindtap="leaveRoom">结算离开房间</button>
+    <view wx:else class="hint-center">对局进行中，结束后可与房主结算离开</view>
+  </view>
+
+  <!-- 计分流水 -->
+  <view class="section-title">
+    计分流水
+    <text class="section-sub" wx:if="{{logsRoundNo}}">第 {{logsRoundNo}} 局</text>
+  </view>
+  <view class="card log-card" wx:if="{{logs.length}}">
+    <view class="log-item {{item.revoked ? 'log-revoked' : ''}}" wx:for="{{logs}}" wx:key="id">
+      <view class="log-row">
+        <view class="log-main">
+          <text class="log-actor">{{item.operatorNickname || '成员'}}</text>
+          <text class="log-arrow">→</text>
+          <text class="log-target">{{item.targetNickname || '成员'}}</text>
+        </view>
+        <text class="log-delta {{item.deltaClass}}">{{item.deltaText}}</text>
+      </view>
+      <view class="log-bottom">
+        <view class="log-meta">
+          <text>{{item.timeText}}</text>
+          <text wx:if="{{item.remark}}"> · {{item.remark}}</text>
+          <text wx:if="{{item.revoked}}" class="revoked-text"> · 已撤销</text>
+        </view>
+        <button
+          wx:if="{{isOwner && currentRound && !item.revoked}}"
+          class="revoke-btn"
+          data-id="{{item.id}}"
+          catchtap="revokeLog"
+        >撤销</button>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty">本局还没有计分记录</view>
+
+  <view class="room-footer-hint">本工具仅用于朋友聚会娱乐计分，不涉及任何金钱操作</view>
+
+  <!-- 二维码弹窗 -->
+  <view wx:if="{{qrVisible}}" class="modal-mask" bindtap="closeQr" catchtouchmove="noop">
+    <view class="qr-modal" catchtap="noop">
+      <view class="modal-title">房间二维码</view>
+      <view class="qr-box">
+        <image wx:if="{{qrUrl}}" class="qr-image" src="{{qrUrl}}" mode="aspectFit" />
+        <view wx:else class="qr-placeholder">{{qrLoading ? '二维码生成中…' : qrError}}</view>
+      </view>
+      <view class="qr-code-text">{{room.roomCode}}</view>
+      <view class="qr-tip">让朋友用微信扫码，或复制房间码加入</view>
+      <button class="btn-secondary qr-btn" bindtap="copyCode">复制房间码</button>
+      <button class="btn-ghost qr-btn" bindtap="closeQr">关闭</button>
+    </view>
+  </view>
+
+  <!-- 计分面板 -->
+  <view wx:if="{{sheetVisible}}" class="sheet-mask" bindtap="closeScoreSheet" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="sheet-title">为 {{scoreTarget.nickname}} 计分</view>
+      <view class="sheet-sub">{{scoreTarget.summaryText}}</view>
+
+      <view class="mode-switch">
+        <view
+          class="mode-item {{scoreMode === 'add' ? 'mode-active' : ''}}"
+          data-mode="add"
+          bindtap="switchScoreMode"
+        >加分</view>
+        <view
+          class="mode-item {{scoreMode === 'minus' ? 'mode-active mode-minus' : ''}}"
+          data-mode="minus"
+          bindtap="switchScoreMode"
+        >减分</view>
+      </view>
+
+      <input
+        class="score-input"
+        type="number"
+        value="{{scoreValue}}"
+        bindinput="onScoreInput"
+        placeholder="输入分值"
+        placeholder-class="input-placeholder"
+      />
+      <view class="quick-row">
+        <view
+          class="quick-chip"
+          wx:for="{{quickValues}}"
+          wx:key="*this"
+          data-value="{{item}}"
+          bindtap="pickQuickValue"
+        >{{item}}</view>
+      </view>
+      <input
+        class="remark-input"
+        value="{{scoreRemark}}"
+        bindinput="onRemarkInput"
+        maxlength="128"
+        placeholder="备注（可选）"
+        placeholder-class="input-placeholder"
+      />
+
+      <button class="btn-primary" loading="{{submitting}}" bindtap="submitScore">确认{{scoreMode === 'add' ? '加分' : '减分'}}</button>
+      <button class="btn-ghost sheet-cancel" bindtap="closeScoreSheet">取消</button>
+    </view>
+  </view>
+</view>
+
+<view wx:elif="{{loading}}" class="page">
+  <view class="empty">房间加载中…</view>
+</view>
+<view wx:else class="page">
+  <view class="empty">房间信息加载失败，请下拉刷新重试</view>
+</view>

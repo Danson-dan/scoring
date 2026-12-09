@@ -1,0 +1,57 @@
+<!-- 加入房间页：输入房间码或扫码 -->
+<view class="page join">
+  <view class="card join-card">
+    <view class="join-title">输入房间码</view>
+    <view class="join-sub">向房主索取 6 位房间码，或直接扫描房间二维码</view>
+
+    <input
+      class="code-input"
+      type="number"
+      maxlength="6"
+      value="{{roomCode}}"
+      bindinput="onCodeInput"
+      placeholder="请输入 6 位数字"
+      placeholder-class="code-placeholder"
+    />
+
+    <button class="btn-primary" loading="{{loading}}" bindtap="queryRoom">查询房间</button>
+    <button class="btn-ghost scan-btn" bindtap="scanJoin">扫码加入</button>
+  </view>
+
+  <!-- 房间预览 -->
+  <view wx:if="{{preview}}" class="card preview-card">
+    <view class="preview-head">
+      <view class="preview-name">{{preview.name}}</view>
+      <view class="preview-status status-{{preview.status}}">{{statusText}}</view>
+    </view>
+    <view class="preview-row">
+      <text class="preview-label">房间码</text>
+      <text class="preview-value">{{preview.roomCode}}</text>
+    </view>
+    <view class="preview-row">
+      <text class="preview-label">房主</text>
+      <text class="preview-value">{{preview.ownerNickname || '微信用户'}}</text>
+    </view>
+    <view class="preview-row">
+      <text class="preview-label">在房人数</text>
+      <text class="preview-value">{{preview.memberCount}} 人</text>
+    </view>
+
+    <button wx:if="{{canEnter}}" class="btn-primary preview-btn" bindtap="enterRoom">进入房间</button>
+    <button
+      wx:elif="{{canJoin}}"
+      class="btn-primary preview-btn"
+      loading="{{joining}}"
+      bindtap="joinRoom"
+    >加入房间</button>
+    <view wx:elif="{{preview.left}}" class="preview-hint">你已结算离开该房间，无法再次加入</view>
+    <view wx:elif="{{preview.status === 'CLOSED'}}" class="preview-hint">房间已结束，无法加入</view>
+    <view wx:else class="preview-hint">当前无法加入该房间</view>
+  </view>
+
+  <view wx:if="{{!preview}}" class="join-tips">
+    <view class="tip-item">1. 加入房间后即可参与计分；</view>
+    <view class="tip-item">2. 离开房间前需要进行结算；</view>
+    <view class="tip-item">3. 本工具仅用于朋友聚会娱乐计分，不涉及任何金钱操作。</view>
+  </view>
+</view>
