@@ -43,6 +43,12 @@ const routes = [
         meta: { title: '对局记录' },
       },
       {
+        path: 'feedbacks',
+        name: 'feedbacks',
+        component: () => import('../views/FeedbacksView.vue'),
+        meta: { title: '意见反馈' },
+      },
+      {
         path: 'configs',
         name: 'configs',
         component: () => import('../views/ConfigsView.vue'),

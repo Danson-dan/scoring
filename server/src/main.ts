@@ -19,6 +19,9 @@ async function bootstrap(): Promise<void> {
   // 统一接口前缀
   app.setGlobalPrefix('api');
 
+  // 位于 Caddy 反向代理之后，信任一层代理以获取真实客户端 IP
+  app.set('trust proxy', 1);
+
   // 允许后台管理前端跨域访问
   app.enableCors({ origin: true, credentials: true });
 

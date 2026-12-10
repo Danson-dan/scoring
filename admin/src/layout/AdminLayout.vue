@@ -28,6 +28,10 @@
             <el-icon><Document /></el-icon>
             <span>对局记录</span>
           </el-menu-item>
+          <el-menu-item index="/feedbacks">
+            <el-icon><ChatDotRound /></el-icon>
+            <span>意见反馈</span>
+          </el-menu-item>
           <el-menu-item index="/configs">
             <el-icon><Setting /></el-icon>
             <span>应用配置</span>
@@ -39,7 +43,7 @@
         </el-menu>
       </el-scrollbar>
 
-      <div class="sidebar-footer">计分助手 v0.1.0</div>
+      <div class="sidebar-footer">计分助手 v0.4.0</div>
     </el-aside>
 
     <el-container class="body-area">
@@ -75,7 +79,7 @@
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessageBox } from 'element-plus';
-import { ArrowDown, Document, House, Odometer, Setting, Tickets, User } from '@element-plus/icons-vue';
+import { ArrowDown, ChatDotRound, Document, House, Odometer, Setting, Tickets, User } from '@element-plus/icons-vue';
 import { useAuthStore } from '../stores/auth';
 import { initialOf } from '../utils/format';
 

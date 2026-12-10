@@ -2,7 +2,7 @@
 <view class="page join">
   <view class="card join-card">
     <view class="join-title">输入房间码</view>
-    <view class="join-sub">向房主索取 6 位房间码，或直接扫描房间二维码</view>
+    <view class="join-sub">向房主索取 6 位房间码，或点击下方「扫码加入」扫描房间二维码</view>
 
     <input
       class="code-input"

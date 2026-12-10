@@ -9,7 +9,7 @@ import { Public } from '../../common/decorators/public.decorator';
 import { AdminGuard } from '../../common/guards/admin.guard';
 import { AuthUser } from '../../common/interfaces/auth-user.interface';
 import { AdminService } from './admin.service';
-import { AdminListQueryDto, AdminLoginDto, UpdateConfigDto, UpdateUserStatusDto } from './dto/admin.dto';
+import { AdminListQueryDto, AdminLoginDto, ReplyFeedbackDto, UpdateConfigDto, UpdateUserStatusDto } from './dto/admin.dto';
 
 @Controller('admin')
 @UseGuards(AdminGuard)
@@ -93,6 +93,23 @@ export class AdminController {
     @Ip() ip: string,
   ) {
     return this.adminService.updateConfig(key, dto, user.id, ip);
+  }
+
+  /** 意见反馈列表 */
+  @Get('feedbacks')
+  getFeedbacks(@Query() query: AdminListQueryDto) {
+    return this.adminService.getFeedbacks(query);
+  }
+
+  /** 回复意见反馈 */
+  @Post('feedbacks/:id/reply')
+  replyFeedback(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: ReplyFeedbackDto,
+    @Ip() ip: string,
+  ) {
+    return this.adminService.replyFeedback(id, dto, user.id, ip);
   }
 
   /** 操作日志列表 */

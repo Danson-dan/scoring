@@ -39,3 +39,11 @@ export const RECORD_RESULT = {
   /** 负 */
   LOSE: -1,
 } as const;
+
+/** 意见反馈状态 */
+export const FEEDBACK_STATUS = {
+  /** 待处理 */
+  PENDING: 'PENDING',
+  /** 已回复 */
+  REPLIED: 'REPLIED',
+} as const;

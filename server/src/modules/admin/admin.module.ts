@@ -8,6 +8,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AdminLog } from '../../entities/admin-log.entity';
 import { AdminUser } from '../../entities/admin-user.entity';
 import { AppConfig } from '../../entities/app-config.entity';
+import { Feedback } from '../../entities/feedback.entity';
 import { GameRecord } from '../../entities/game-record.entity';
 import { RoomMember } from '../../entities/room-member.entity';
 import { Room } from '../../entities/room.entity';
@@ -18,7 +19,7 @@ import { AdminService } from './admin.service';
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([AdminUser, AdminLog, User, Room, RoomMember, AppConfig, GameRecord, Round]),
+    TypeOrmModule.forFeature([AdminUser, AdminLog, User, Room, RoomMember, AppConfig, GameRecord, Round, Feedback]),
   ],
   controllers: [AdminController],
   providers: [AdminService],

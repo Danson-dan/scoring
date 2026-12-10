@@ -60,8 +60,7 @@ export class UpdateUserStatusDto {
 }
 
 /** 更新应用配置参数 */
-export class UpdateConfigDto {
-  /** 配置值 */
+export class UpdateConfigDto {  /** 配置值 */
   @IsString({ message: '配置值必须为字符串' })
   @MaxLength(5000, { message: '配置值不能超过 5000 个字符' })
   value: string;
@@ -71,4 +70,13 @@ export class UpdateConfigDto {
   @IsString({ message: '配置说明必须为字符串' })
   @MaxLength(128, { message: '配置说明不能超过 128 个字符' })
   remark?: string;
+}
+
+/** 回复意见反馈参数 */
+export class ReplyFeedbackDto {
+  /** 回复内容 */
+  @IsString({ message: '回复内容必须为字符串' })
+  @MinLength(1, { message: '回复内容不能为空' })
+  @MaxLength(500, { message: '回复内容不能超过 500 个字符' })
+  reply: string;
 }

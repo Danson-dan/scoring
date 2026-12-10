@@ -1,0 +1,44 @@
+<!-- 意见反馈页：提交意见建议并查看管理员回复 -->
+<view class="page feedback-page">
+  <!-- 提交反馈 -->
+  <view class="card submit-card">
+    <view class="submit-title">意见与建议</view>
+    <view class="submit-sub">使用中遇到问题或有改进建议，欢迎告诉我们</view>
+    <textarea
+      class="feedback-input"
+      value="{{content}}"
+      maxlength="500"
+      bindinput="onInput"
+      placeholder="请输入你的意见或建议（至少 5 个字）"
+      placeholder-class="feedback-placeholder"
+    />
+    <view class="input-counter">{{content.length}}/500</view>
+    <button class="btn-primary" loading="{{submitting}}" bindtap="submit">提交反馈</button>
+  </view>
+
+  <!-- 我的反馈 -->
+  <view class="section-title">
+    我的反馈
+    <text class="section-sub">管理员回复后会显示在这里</text>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="card empty">
+    {{loading ? '加载中…' : '还没有提交过意见反馈'}}
+  </view>
+
+  <view wx:else class="feedback-list">
+    <view wx:for="{{list}}" wx:key="id" class="card feedback-item">
+      <view class="item-head">
+        <view class="item-content">{{item.content}}</view>
+        <view class="tag {{item.replied ? 'tag-win' : 'tag-draw'}}">{{item.replied ? '已回复' : '待处理'}}</view>
+      </view>
+      <view class="item-time">{{item.createdText}}</view>
+
+      <view wx:if="{{item.replied}}" class="reply-box">
+        <view class="reply-title">管理员回复</view>
+        <view class="reply-content">{{item.reply}}</view>
+        <view class="reply-time">{{item.repliedText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

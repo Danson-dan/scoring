@@ -162,6 +162,11 @@ Page({
     wx.switchTab({ url: '/pages/records/records' });
   },
 
+  /** 进入意见反馈 */
+  goFeedback() {
+    wx.navigateTo({ url: '/pages/feedback/feedback' });
+  },
+
   /** 查看使用说明 */
   goAbout() {
     wx.navigateTo({ url: '/pages/about/about' });

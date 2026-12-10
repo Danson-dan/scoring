@@ -6,6 +6,7 @@
     "pages/room/room",
     "pages/join/join",
     "pages/record-detail/record-detail",
+    "pages/feedback/feedback",
     "pages/about/about"
   ],
   "window": {

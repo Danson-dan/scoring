@@ -16,6 +16,7 @@ import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as fs from 'fs';
 import * as path from 'path';
+import * as QRCode from 'qrcode';
 import { DataSource, In, Repository } from 'typeorm';
 import { MEMBER_STATUS, RECORD_RESULT, ROOM_STATUS, ROUND_STATUS } from '../../common/constants/status.constants';
 import { GameRecordDetail } from '../../entities/game-record-detail.entity';
@@ -32,6 +33,8 @@ import { CreateRoomDto, JoinRoomDto, ScoreDto } from './dto/rooms.dto';
 @Injectable()
 export class RoomsService {
   private readonly logger = new Logger('房间模块');
+  /** 微信小程序码失败后的重试冷静期截止时间（毫秒），避免短时间内反复请求微信接口 */
+  private wxQrRetryAfter = 0;
 
   constructor(
     @InjectRepository(Room) private readonly roomRepository: Repository<Room>,
@@ -305,7 +308,17 @@ export class RoomsService {
     };
   }
 
-  /** 获取房间小程序码：优先读取本地缓存，未命中则调用微信接口生成 */
+  /** 判断文件是否已存在 */
+  private async fileExists(filePath: string): Promise<boolean> {
+    try {
+      await fs.promises.access(filePath, fs.constants.F_OK);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** 获取房间二维码：优先微信小程序码，失败时自动降级为本地普通二维码 */
   async getRoomQrCode(roomId: number, userId: number) {
     const room = await this.roomRepository.findOne({ where: { id: roomId } });
     if (!room) {
@@ -318,21 +331,50 @@ export class RoomsService {
     const qrDir = path.join(storageRoot, 'qrcode');
     await fs.promises.mkdir(qrDir, { recursive: true });
 
-    const filePath = path.join(qrDir, `${room.roomCode}.png`);
-    try {
-      await fs.promises.access(filePath, fs.constants.F_OK);
-      this.logger.log(`[房间二维码] roomCode=${room.roomCode} 命中本地缓存`);
-    } catch {
-      const page = this.configService.get<string>('wechat.qrPage') ?? 'pages/join/join';
-      const buffer = await this.wechatService.getUnlimitedQrCode(room.roomCode, page);
-      await fs.promises.writeFile(filePath, buffer);
-      this.logger.log(`[房间二维码] roomCode=${room.roomCode} 生成并缓存成功`);
+    // 优先命中微信小程序码缓存，支持微信扫一扫直接进入房间
+    const wxFilePath = path.join(qrDir, `${room.roomCode}-wx.png`);
+    if (await this.fileExists(wxFilePath)) {
+      this.logger.log(`[房间二维码] roomCode=${room.roomCode} 命中微信小程序码缓存`);
+      return { roomCode: room.roomCode, url: `/static/qrcode/${room.roomCode}-wx.png`, mode: 'wx' };
     }
 
-    return {
-      roomCode: room.roomCode,
-      url: `/static/qrcode/${room.roomCode}.png`,
-    };
+    // 尝试微信小程序码；失败后进入冷静期，期间直接使用普通二维码，避免频繁调用微信接口
+    if (Date.now() >= this.wxQrRetryAfter) {
+      try {
+        const page = this.configService.get<string>('wechat.qrPage') ?? 'pages/join/join';
+        const buffer = await this.wechatService.getUnlimitedQrCode(room.roomCode, page);
+        await fs.promises.writeFile(wxFilePath, buffer);
+        this.logger.log(`[房间二维码] roomCode=${room.roomCode} 微信小程序码生成并缓存成功`);
+        return { roomCode: room.roomCode, url: `/static/qrcode/${room.roomCode}-wx.png`, mode: 'wx' };
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        this.wxQrRetryAfter = Date.now() + 10 * 60 * 1000;
+        this.logger.warn(`[房间二维码] 微信小程序码不可用，降级为本地普通二维码：${reason}`);
+      }
+    }
+
+    // 降级方案：本地生成普通二维码，内容为房间码，由小程序内「扫码加入」识别
+    const plainFilePath = path.join(qrDir, `${room.roomCode}-plain.png`);
+    if (await this.fileExists(plainFilePath)) {
+      this.logger.log(`[房间二维码] roomCode=${room.roomCode} 命中本地普通二维码缓存`);
+    } else {
+      try {
+        const buffer = await QRCode.toBuffer(room.roomCode, {
+          type: 'png',
+          width: 430,
+          margin: 2,
+          errorCorrectionLevel: 'M',
+        });
+        await fs.promises.writeFile(plainFilePath, buffer);
+        this.logger.log(`[房间二维码] roomCode=${room.roomCode} 本地普通二维码生成并缓存成功`);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        this.logger.error(`[房间二维码] roomCode=${room.roomCode} 本地普通二维码生成失败：${reason}`);
+        throw new InternalServerErrorException('二维码生成失败，请稍后重试');
+      }
+    }
+
+    return { roomCode: room.roomCode, url: `/static/qrcode/${room.roomCode}-plain.png`, mode: 'plain' };
   }
 
   /** 开始新一局：房主操作，在房成员全部参与，分数从 0 开始 */

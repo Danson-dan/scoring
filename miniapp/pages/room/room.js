@@ -34,6 +34,8 @@ Page({
     /** 二维码弹窗 */
     qrVisible: false,
     qrUrl: '',
+    /** 二维码类型：wx=微信小程序码，plain=本地普通二维码 */
+    qrMode: 'wx',
     qrLoading: false,
     qrError: '',
     /** 计分面板 */
@@ -343,9 +345,12 @@ Page({
     this.setData({ qrLoading: true });
     try {
       const data = await request({ url: `/rooms/${this.data.roomId}/qrcode` });
-      this.setData({ qrUrl: resolveAssetUrl(data.url) });
+      this.setData({
+        qrUrl: resolveAssetUrl(data.url),
+        qrMode: data.mode === 'plain' ? 'plain' : 'wx',
+      });
     } catch (error) {
-      this.setData({ qrError: '二维码生成失败，请检查服务端微信配置，或直接分享房间码' });
+      this.setData({ qrError: '二维码生成失败，请稍后重试，或直接分享房间码' });
     } finally {
       this.setData({ qrLoading: false });
     }

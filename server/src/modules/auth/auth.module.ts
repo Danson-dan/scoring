@@ -9,10 +9,11 @@ import { User } from '../../entities/user.entity';
 import { WechatModule } from '../wechat/wechat.module';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { IpRegionService } from './ip-region.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([User]), WechatModule],
   controllers: [AuthController],
-  providers: [AuthService],
+  providers: [AuthService, IpRegionService],
 })
 export class AuthModule {}

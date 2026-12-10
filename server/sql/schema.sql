@@ -18,6 +18,20 @@ CREATE TABLE IF NOT EXISTS `users` (
   `nickname` VARCHAR(64) NOT NULL DEFAULT '' COMMENT '昵称',
   `avatar` VARCHAR(512) NOT NULL DEFAULT '' COMMENT '头像地址',
   `status` TINYINT NOT NULL DEFAULT 1 COMMENT '状态：1 正常，0 禁用',
+  `device_brand` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '手机品牌',
+  `device_model` VARCHAR(64) NOT NULL DEFAULT '' COMMENT '手机型号',
+  `device_platform` VARCHAR(16) NOT NULL DEFAULT '' COMMENT '客户端平台：ios/android/devtools',
+  `os_version` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '操作系统版本',
+  `wx_version` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '微信版本',
+  `sdk_version` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '基础库版本',
+  `device_id` VARCHAR(64) NOT NULL DEFAULT '' COMMENT '客户端生成的设备标识',
+  `screen_info` VARCHAR(32) NOT NULL DEFAULT '' COMMENT '屏幕尺寸，如 390x844',
+  `network_type` VARCHAR(16) NOT NULL DEFAULT '' COMMENT '网络类型',
+  `language` VARCHAR(16) NOT NULL DEFAULT '' COMMENT '系统语言',
+  `last_login_ip` VARCHAR(64) NOT NULL DEFAULT '' COMMENT '最近登录 IP',
+  `last_ip_region` VARCHAR(64) NOT NULL DEFAULT '' COMMENT '最近登录 IP 归属地',
+  `last_login_at` DATETIME NULL COMMENT '最近登录时间',
+  `login_count` INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '登录次数',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
@@ -194,3 +208,21 @@ CREATE TABLE IF NOT EXISTS `app_configs` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_app_configs_key` (`config_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='应用配置表';
+
+-- -------------------------------------------------------------
+-- 意见反馈表（用户提交意见建议，管理员回复后用户可见）
+-- -------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `feedbacks` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '反馈 ID',
+  `user_id` INT UNSIGNED NOT NULL COMMENT '提交用户 ID',
+  `content` VARCHAR(1000) NOT NULL COMMENT '意见内容',
+  `status` VARCHAR(16) NOT NULL DEFAULT 'PENDING' COMMENT '状态：PENDING 待处理，REPLIED 已回复',
+  `reply` VARCHAR(1000) NOT NULL DEFAULT '' COMMENT '管理员回复',
+  `replied_by` INT UNSIGNED NULL COMMENT '回复管理员 ID',
+  `replied_at` DATETIME NULL COMMENT '回复时间',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '提交时间',
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_feedbacks_user` (`user_id`),
+  KEY `idx_feedbacks_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='意见反馈表';

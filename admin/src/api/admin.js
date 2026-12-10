@@ -38,4 +38,10 @@ export const adminApi = {
 
   /** 操作日志列表 */
   getLogs: (params) => http.get('/admin/logs', { params }),
+
+  /** 意见反馈列表 */
+  getFeedbacks: (params) => http.get('/admin/feedbacks', { params }),
+
+  /** 回复意见反馈 */
+  replyFeedback: (id, data) => http.post(`/admin/feedbacks/${id}/reply`, data),
 };

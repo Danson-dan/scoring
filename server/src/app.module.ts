@@ -16,6 +16,7 @@ import { HealthController } from './health.controller';
 import { AdminModule } from './modules/admin/admin.module';
 import { AppConfigModule } from './modules/app-config/app-config.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { FeedbackModule } from './modules/feedback/feedback.module';
 import { RecordsModule } from './modules/records/records.module';
 import { RoomsModule } from './modules/rooms/rooms.module';
 import { UsersModule } from './modules/users/users.module';
@@ -66,6 +67,7 @@ import { UsersModule } from './modules/users/users.module';
     AppConfigModule,
     RoomsModule,
     RecordsModule,
+    FeedbackModule,
     AdminModule,
   ],
   controllers: [HealthController],

@@ -46,6 +46,7 @@
           <template #default="{ row }">{{ row.currentRoundNo ? `第 ${row.currentRoundNo} 局` : '—' }}</template>
         </el-table-column>
         <el-table-column prop="createdText" label="创建时间" width="170" />
+        <el-table-column prop="closedText" label="结束时间" width="170" />
         <el-table-column label="操作" width="130" fixed="right">
           <template #default="{ row }">
             <el-button
@@ -80,10 +81,13 @@
  * @Date: 2026-12-09
  * @Description: 房间管理页，支持状态筛选与强制关闭房间
  */
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, onUnmounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { adminApi } from '../api/admin';
 import { formatDateTime } from '../utils/format';
+
+/** 房间列表自动刷新间隔（毫秒），保证小程序端操作后后台状态及时同步 */
+const AUTO_REFRESH_INTERVAL = 10 * 1000;
 
 const statusMap = {
   WAITING: { text: '等待开局', type: 'success' },
@@ -101,9 +105,14 @@ const filters = reactive({
   status: '',
 });
 
-/** 加载房间列表 */
-async function load() {
-  loading.value = true;
+/** 自动刷新定时器 */
+let refreshTimer = null;
+
+/** 加载房间列表，silent 为 true 时静默刷新不显示加载态 */
+async function load(silent = false) {
+  if (!silent) {
+    loading.value = true;
+  }
   try {
     const data = await adminApi.getRooms({
       page: page.value,
@@ -119,12 +128,22 @@ async function load() {
         statusText: statusInfo.text,
         statusType: statusInfo.type,
         createdText: formatDateTime(item.createdAt),
+        closedText: item.closedAt ? formatDateTime(item.closedAt) : '—',
       };
     });
   } catch (error) {
     // 错误提示已由请求层统一处理
   } finally {
-    loading.value = false;
+    if (!silent) {
+      loading.value = false;
+    }
+  }
+}
+
+/** 页面重新可见时立即刷新一次 */
+function handleVisibilityChange() {
+  if (document.visibilityState === 'visible') {
+    load(true);
   }
 }
 
@@ -166,5 +185,18 @@ async function closeRoom(row) {
   }
 }
 
-onMounted(load);
+onMounted(() => {
+  load();
+  // 定时静默刷新，保证小程序端的开局、结束操作能及时反映到后台
+  refreshTimer = setInterval(() => load(true), AUTO_REFRESH_INTERVAL);
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+});
+
+onUnmounted(() => {
+  if (refreshTimer) {
+    clearInterval(refreshTimer);
+    refreshTimer = null;
+  }
+  document.removeEventListener('visibilitychange', handleVisibilityChange);
+});
 </script>

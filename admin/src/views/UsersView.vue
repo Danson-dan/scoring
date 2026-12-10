@@ -37,6 +37,15 @@
             </div>
           </template>
         </el-table-column>
+        <el-table-column label="设备" min-width="180">
+          <template #default="{ row }">
+            <div>{{ [row.deviceBrand, row.deviceModel].filter(Boolean).join(' ') || '—' }}</div>
+            <div class="cell-sub">{{ row.osVersion || '—' }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column label="所在地" width="150">
+          <template #default="{ row }">{{ row.lastIpRegion || '—' }}</template>
+        </el-table-column>
         <el-table-column label="状态" width="110">
           <template #default="{ row }">
             <el-tag :type="row.status === 1 ? 'success' : 'info'" effect="light">
@@ -44,9 +53,11 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="createdText" label="注册时间" width="180" />
-        <el-table-column label="操作" width="120" fixed="right">
+        <el-table-column prop="lastLoginText" label="最近登录" width="170" />
+        <el-table-column prop="createdText" label="注册时间" width="170" />
+        <el-table-column label="操作" width="150" fixed="right">
           <template #default="{ row }">
+            <el-button link type="primary" @click="openDetail(row)">详情</el-button>
             <el-button v-if="row.status === 1" link type="danger" @click="changeStatus(row, 0)">
               禁用
             </el-button>
@@ -67,6 +78,38 @@
         />
       </div>
     </div>
+
+    <!-- 用户详情弹窗：展示设备、登录与归属地信息 -->
+    <el-dialog v-model="detailVisible" title="用户详情" width="600px">
+      <template v-if="activeUser">
+        <div class="detail-user">
+          <el-avatar v-if="activeUser.avatar" :size="44" :src="activeUser.avatar" />
+          <el-avatar v-else :size="44" class="avatar-fallback">{{ activeUser.initial }}</el-avatar>
+          <div>
+            <div class="detail-name">{{ activeUser.nickname || '微信用户' }}</div>
+            <div class="detail-sub">用户 ID：{{ activeUser.id }}</div>
+          </div>
+        </div>
+
+        <el-descriptions :column="2" border size="small">
+          <el-descriptions-item label="手机品牌">{{ activeUser.deviceBrand || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="手机型号">{{ activeUser.deviceModel || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="客户端平台">{{ activeUser.devicePlatform || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="系统版本">{{ activeUser.osVersion || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="微信版本">{{ activeUser.wxVersion || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="基础库版本">{{ activeUser.sdkVersion || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="屏幕尺寸">{{ activeUser.screenInfo || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="网络类型">{{ activeUser.networkType || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="系统语言">{{ activeUser.language || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="设备标识">{{ activeUser.deviceId || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="最近登录 IP">{{ activeUser.lastLoginIp || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="IP 归属地">{{ activeUser.lastIpRegion || '—' }}</el-descriptions-item>
+          <el-descriptions-item label="最近登录时间">{{ activeUser.lastLoginText }}</el-descriptions-item>
+          <el-descriptions-item label="登录次数">{{ activeUser.loginCount || 0 }}</el-descriptions-item>
+          <el-descriptions-item label="注册时间">{{ activeUser.createdText }}</el-descriptions-item>
+        </el-descriptions>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -91,6 +134,16 @@ const filters = reactive({
   status: '',
 });
 
+/** 用户详情弹窗状态 */
+const detailVisible = ref(false);
+const activeUser = ref(null);
+
+/** 打开用户详情弹窗 */
+function openDetail(row) {
+  activeUser.value = row;
+  detailVisible.value = true;
+}
+
 /** 加载用户列表 */
 async function load() {
   loading.value = true;
@@ -106,6 +159,7 @@ async function load() {
       ...item,
       initial: initialOf(item.nickname),
       createdText: formatDateTime(item.createdAt),
+      lastLoginText: item.lastLoginAt ? formatDateTime(item.lastLoginAt) : '—',
     }));
   } catch (error) {
     // 错误提示已由请求层统一处理
@@ -158,3 +212,30 @@ async function changeStatus(row, status) {
 
 onMounted(load);
 </script>
+
+<style scoped>
+.cell-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.detail-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detail-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.detail-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+</style>

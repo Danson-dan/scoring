@@ -15,17 +15,18 @@ import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import * as bcrypt from 'bcryptjs';
 import { DataSource, IsNull, Repository } from 'typeorm';
-import { MEMBER_STATUS, ROOM_STATUS, ROUND_STATUS } from '../../common/constants/status.constants';
+import { MEMBER_STATUS, FEEDBACK_STATUS, ROOM_STATUS, ROUND_STATUS } from '../../common/constants/status.constants';
 import { CONFIG_KEYS } from '../../common/constants/config-keys';
 import { AdminLog } from '../../entities/admin-log.entity';
 import { AdminUser } from '../../entities/admin-user.entity';
 import { AppConfig } from '../../entities/app-config.entity';
+import { Feedback } from '../../entities/feedback.entity';
 import { GameRecord } from '../../entities/game-record.entity';
 import { RoomMember } from '../../entities/room-member.entity';
 import { Room } from '../../entities/room.entity';
 import { Round } from '../../entities/round.entity';
 import { User } from '../../entities/user.entity';
-import { AdminListQueryDto, AdminLoginDto, UpdateConfigDto } from './dto/admin.dto';
+import { AdminListQueryDto, AdminLoginDto, ReplyFeedbackDto, UpdateConfigDto } from './dto/admin.dto';
 
 @Injectable()
 export class AdminService {
@@ -38,6 +39,7 @@ export class AdminService {
     @InjectRepository(Room) private readonly roomRepository: Repository<Room>,
     @InjectRepository(AppConfig) private readonly configRepository: Repository<AppConfig>,
     @InjectRepository(GameRecord) private readonly recordRepository: Repository<GameRecord>,
+    @InjectRepository(Feedback) private readonly feedbackRepository: Repository<Feedback>,
     private readonly dataSource: DataSource,
     private readonly jwtService: JwtService,
   ) {}
@@ -121,6 +123,20 @@ export class AdminService {
         nickname: item.nickname,
         avatar: item.avatar,
         status: item.status,
+        deviceBrand: item.deviceBrand,
+        deviceModel: item.deviceModel,
+        devicePlatform: item.devicePlatform,
+        osVersion: item.osVersion,
+        wxVersion: item.wxVersion,
+        sdkVersion: item.sdkVersion,
+        deviceId: item.deviceId,
+        screenInfo: item.screenInfo,
+        networkType: item.networkType,
+        language: item.language,
+        lastLoginIp: item.lastLoginIp,
+        lastIpRegion: item.lastIpRegion,
+        lastLoginAt: item.lastLoginAt,
+        loginCount: item.loginCount,
         createdAt: item.createdAt,
       })),
     };
@@ -408,6 +424,92 @@ export class AdminService {
       ...(configKey === CONFIG_KEYS.WX_APP_SECRET
         ? { secretConfigured: Boolean(config.configValue) }
         : {}),
+    };
+  }
+
+  /** 意见反馈列表（包含提交用户昵称与头像快照） */
+  async getFeedbacks(query: AdminListQueryDto) {
+    const page = query.page ?? 1;
+    const pageSize = query.pageSize ?? 20;
+
+    const qb = this.feedbackRepository.createQueryBuilder('f');
+    qb.leftJoin(User, 'u', 'u.id = f.user_id');
+    if (query.status === FEEDBACK_STATUS.PENDING || query.status === FEEDBACK_STATUS.REPLIED) {
+      qb.andWhere('f.status = :status', { status: query.status });
+    }
+    if (query.keyword) {
+      qb.andWhere('(f.content LIKE :keyword OR u.nickname LIKE :keyword)', { keyword: `%${query.keyword}%` });
+    }
+
+    const total = await qb.getCount();
+    const rows = await qb
+      .select('f.id', 'id')
+      .addSelect('f.user_id', 'userId')
+      .addSelect('f.content', 'content')
+      .addSelect('f.status', 'status')
+      .addSelect('f.reply', 'reply')
+      .addSelect('f.replied_at', 'repliedAt')
+      .addSelect('f.created_at', 'createdAt')
+      .addSelect('u.nickname', 'nickname')
+      .addSelect('u.avatar', 'avatar')
+      .orderBy('f.id', 'DESC')
+      .offset((page - 1) * pageSize)
+      .limit(pageSize)
+      .getRawMany<{
+        id: number;
+        userId: number;
+        content: string;
+        status: string;
+        reply: string;
+        repliedAt: Date | null;
+        createdAt: Date;
+        nickname: string | null;
+        avatar: string | null;
+      }>();
+
+    return {
+      page,
+      pageSize,
+      total,
+      list: rows.map((row) => ({
+        id: Number(row.id),
+        userId: Number(row.userId),
+        nickname: row.nickname ?? '微信用户',
+        avatar: row.avatar ?? '',
+        content: row.content,
+        status: row.status,
+        reply: row.reply ?? '',
+        repliedAt: row.repliedAt,
+        createdAt: row.createdAt,
+      })),
+    };
+  }
+
+  /** 回复意见反馈：保存回复内容并将状态置为已回复 */
+  async replyFeedback(feedbackId: number, dto: ReplyFeedbackDto, adminId: number, ip: string) {
+    const feedback = await this.feedbackRepository.findOne({ where: { id: feedbackId } });
+    if (!feedback) {
+      throw new NotFoundException('反馈不存在');
+    }
+
+    const reply = dto.reply.trim();
+    if (!reply) {
+      throw new BadRequestException('回复内容不能为空');
+    }
+
+    feedback.reply = reply;
+    feedback.status = FEEDBACK_STATUS.REPLIED;
+    feedback.repliedBy = adminId;
+    feedback.repliedAt = new Date();
+    await this.feedbackRepository.save(feedback);
+
+    await this.writeLog(adminId, '回复意见反馈', `反馈 ${feedbackId} 已回复`, ip);
+    this.logger.log(`[后台意见反馈] adminId=${adminId} feedbackId=${feedbackId} 回复成功`);
+    return {
+      id: feedback.id,
+      status: feedback.status,
+      reply: feedback.reply,
+      repliedAt: feedback.repliedAt,
     };
   }
 

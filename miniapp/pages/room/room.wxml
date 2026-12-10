@@ -130,7 +130,7 @@
         <view wx:else class="qr-placeholder">{{qrLoading ? '二维码生成中…' : qrError}}</view>
       </view>
       <view class="qr-code-text">{{room.roomCode}}</view>
-      <view class="qr-tip">让朋友用微信扫码，或复制房间码加入</view>
+      <view class="qr-tip">{{qrMode === 'plain' ? '请朋友打开小程序，在加入页点「扫码加入」扫描' : '让朋友用微信扫一扫，直接进入房间'}}</view>
       <button class="btn-secondary btn-with-icon qr-btn" bindtap="copyCode">
         <image class="btn-icon" src="/assets/icons/copy-green.png" mode="aspectFit" />
         复制房间码
